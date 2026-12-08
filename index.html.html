@@ -1,0 +1,1470 @@
+<div id="ce-app">
+<style>
+#ce-app *, #ce-app *::before, #ce-app *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+#ce-app {
+  --base:#0A0A0F; --card:#12121A; --border:#232334;
+  --text:#F4F4F8; --text-2:#A1A1B5; --text-3:#6B6B80;
+  --violet:#7C3AED; --violet-g:#A78BFA; --cyan:#22D3EE; --cyan-g:#67E8F9;
+  --coral:#FB7185; --coral-g:#FDA4AF;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--text); background:var(--base); line-height:1.5; min-height:100vh;
+  position:relative; overflow-x:hidden; isolation:isolate;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+#ce-app a{color:inherit;text-decoration:none}
+#ce-app button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+#ce-app input,#ce-app select{font-family:inherit}
+#ce-app ::selection{background:rgba(124,58,237,.4)}
+#ce-app .ce-container{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+#ce-app .ce-glass{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.07);border-radius:20px}
+#ce-app .ce-gradient-text{background:linear-gradient(90deg,#A78BFA 0%,#67E8F9 50%,#FDA4AF 100%);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:ce-grad-shift 8s ease-in-out infinite}
+@keyframes ce-grad-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ===== SELECT FIX: makes dropdown options dark so text is visible ===== */
+#ce-app select{background-color:#12121A;color:#F4F4F8}
+#ce-app select option{background-color:#12121A;color:#F4F4F8;padding:10px}
+#ce-app select option:checked{background-color:#7C3AED;color:#fff}
+
+/* ===== MESH ===== */
+#ce-app .ce-mesh{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:#0A0A0F}
+#ce-app .ce-mesh::before{content:'';position:absolute;top:-50%;left:-20%;width:140%;height:140%;
+  background:radial-gradient(ellipse 40% 40% at 20% 20%,rgba(124,58,237,.35),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 30%,rgba(34,211,238,.28),transparent 60%),
+    radial-gradient(ellipse 40% 50% at 50% 80%,rgba(251,113,133,.22),transparent 65%);
+  filter:blur(60px);animation:ce-mesh-drift 28s ease-in-out infinite alternate}
+@keyframes ce-mesh-drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(-3%,2%) scale(1.05)}66%{transform:translate(2%,-3%) scale(.98)}100%{transform:translate(-1%,1%) scale(1.02)}}
+
+/* ===== BUTTONS ===== */
+#ce-app .ce-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .15s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease;white-space:nowrap;position:relative;overflow:hidden}
+#ce-app .ce-btn:active{transform:scale(.97)}
+#ce-app .ce-btn-primary{background:linear-gradient(135deg,#7C3AED 0%,#A78BFA 100%);color:#fff;box-shadow:0 8px 24px -6px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+#ce-app .ce-btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 40px -8px rgba(124,58,237,.7)}
+#ce-app .ce-btn-secondary{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--text)}
+#ce-app .ce-btn-secondary:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+
+/* ===== NAV ===== */
+#ce-app .ce-nav{position:sticky;top:0;z-index:50;padding:16px 0;backdrop-filter:blur(20px);background:rgba(10,10,15,.7);border-bottom:1px solid rgba(255,255,255,.04)}
+#ce-app .ce-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#ce-app .ce-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em;cursor:pointer}
+#ce-app .ce-logo-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7C3AED 0%,#22D3EE 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -6px rgba(124,58,237,.6)}
+#ce-app .ce-logo-icon svg{width:18px;height:18px;color:#fff}
+#ce-app .ce-nav-links{display:flex;align-items:center;gap:4px}
+#ce-app .ce-nav-links a{padding:9px 13px;border-radius:10px;font-size:13.5px;color:var(--text-2);transition:all .2s;cursor:pointer;white-space:nowrap}
+#ce-app .ce-nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+#ce-app .ce-nav-links a.ce-nav-active{color:var(--text);background:rgba(124,58,237,.15)}
+
+/* ===== HERO ===== */
+#ce-app .ce-hero{padding:90px 0 50px;text-align:center}
+#ce-app .ce-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:13px;color:var(--text-2);backdrop-filter:blur(20px);margin-bottom:28px;animation:ce-fade-up .8s cubic-bezier(.16,1,.3,1) both}
+#ce-app .ce-badge-dot{width:6px;height:6px;border-radius:50%;background:#A78BFA;box-shadow:0 0 12px #A78BFA;animation:ce-pulse 2s ease-in-out infinite}
+@keyframes ce-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+#ce-app .ce-h1{font-size:clamp(44px,8vw,88px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:24px;animation:ce-fade-up .9s cubic-bezier(.16,1,.3,1) .05s both}
+#ce-app .ce-subtitle{font-size:clamp(16px,2vw,19px);color:var(--text-2);max-width:620px;margin:0 auto 44px;line-height:1.6;animation:ce-fade-up .9s cubic-bezier(.16,1,.3,1) .1s both}
+@keyframes ce-fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== SETUP ===== */
+#ce-app .ce-setup{max-width:880px;margin:0 auto;padding:40px;text-align:left;animation:ce-fade-up .9s cubic-bezier(.16,1,.3,1) .2s both}
+#ce-app .ce-setup-section{margin-bottom:32px}
+#ce-app .ce-setup-section:last-of-type{margin-bottom:0}
+#ce-app .ce-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2);margin-bottom:14px}
+#ce-app .ce-label svg{width:14px;height:14px}
+#ce-app .ce-search-row{display:flex;gap:10px;margin-bottom:12px}
+#ce-app .ce-input{width:100%;height:58px;padding:0 20px;border-radius:14px;background:rgba(18,18,26,.7);border:1px solid var(--border);color:var(--text);font-size:15px;transition:all .25s ease;outline:none}
+#ce-app .ce-input::placeholder{color:var(--text-3)}
+#ce-app .ce-input:focus{border-color:rgba(124,58,237,.6);background:var(--card);box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+#ce-app .ce-search-row .ce-btn{height:58px;padding:0 24px;border-radius:14px;flex-shrink:0}
+#ce-app .ce-chips{display:flex;flex-wrap:wrap;gap:8px}
+#ce-app .ce-chip{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:12.5px;color:var(--text-2);transition:all .2s;font-weight:500;cursor:pointer}
+#ce-app .ce-chip:hover{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.1);color:#A78BFA;transform:translateY(-1px)}
+#ce-app .ce-chip.ce-active{background:var(--cat-bg,rgba(124,58,237,.15));border-color:var(--cat-color,rgba(124,58,237,.6));color:var(--cat-color,#A78BFA);box-shadow:0 0 20px -4px var(--cat-color,rgba(124,58,237,.6))}
+#ce-app .ce-divider{height:1px;background:rgba(255,255,255,.06);margin:28px 0}
+#ce-app .ce-error{text-align:center;color:var(--coral-g);font-size:13.5px;margin-top:12px;font-weight:500}
+
+/* ===== GRID TOOLBAR ===== */
+#ce-app .ce-grid-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding:0 4px;gap:12px;flex-wrap:wrap}
+#ce-app .ce-result-count{font-size:13.5px;color:var(--text-2);font-weight:500}
+#ce-app .ce-result-count strong{color:var(--text);font-weight:700}
+#ce-app .ce-sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+#ce-app .ce-sort select{background:#12121A;border:1px solid var(--border);color:var(--text);padding:9px 36px 9px 14px;border-radius:10px;font-size:13px;cursor:pointer;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A1A1B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat:no-repeat;background-position:right 12px center}
+#ce-app .ce-sort select:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 3px rgba(124,58,237,.15);outline:none}
+
+/* ===== GRID / CARDS ===== */
+#ce-app .ce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;padding-bottom:20px}
+#ce-app .ce-card{position:relative;padding:26px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(20px);cursor:pointer;transition:all .35s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;gap:18px;overflow:hidden}
+#ce-app .ce-card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--cat-color),transparent);opacity:.5;transition:opacity .3s}
+#ce-app .ce-card:hover{transform:translateY(-4px);border-color:var(--cat-color);background:rgba(255,255,255,.05);box-shadow:0 20px 40px -12px rgba(0,0,0,.5),0 0 40px -8px var(--cat-color)}
+#ce-app .ce-card:hover::before{opacity:1}
+#ce-app .ce-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+#ce-app .ce-card-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:all .3s}
+#ce-app .ce-card:hover .ce-card-icon{background:var(--cat-bg);border-color:var(--cat-color);box-shadow:0 0 20px -4px var(--cat-color)}
+#ce-app .ce-diff-badge{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--cat-bg);color:var(--cat-color);border:1px solid var(--cat-color)}
+#ce-app .ce-card-title{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+#ce-app .ce-card-desc{font-size:13.5px;color:var(--text-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+#ce-app .ce-card-spark{display:flex;gap:6px;align-items:flex-end;height:34px;padding-top:4px}
+#ce-app .ce-card-spark span{flex:1;background:linear-gradient(180deg,var(--cat-color),rgba(255,255,255,.02));border-radius:4px 4px 0 0;min-height:4px;opacity:.7;transition:opacity .3s}
+#ce-app .ce-card:hover .ce-card-spark span{opacity:1}
+#ce-app .ce-card-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);margin-top:auto}
+#ce-app .ce-card-stat{display:flex;flex-direction:column;gap:3px}
+#ce-app .ce-card-stat span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:600}
+#ce-app .ce-card-stat strong{font-size:13.5px;font-weight:600;font-family:'JetBrains Mono',monospace}
+
+/* ===== DOSSIER ===== */
+#ce-app .ce-dossier{animation:ce-fade-up .5s cubic-bezier(.16,1,.3,1) both}
+#ce-app .ce-back{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:28px;transition:all .2s;cursor:pointer}
+#ce-app .ce-back:hover{background:rgba(255,255,255,.08);color:var(--text);transform:translateX(-3px)}
+#ce-app .ce-hero-card{position:relative;padding:44px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(20px);overflow:hidden;margin-bottom:20px;animation:ce-fade-up .6s cubic-bezier(.16,1,.3,1) both}
+#ce-app .ce-hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cat-color),transparent);opacity:.8}
+#ce-app .ce-hero-card::after{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,var(--cat-color) 0%,transparent 70%);opacity:.15;filter:blur(60px);pointer-events:none}
+#ce-app .ce-hero-content{position:relative;z-index:1;display:flex;align-items:center;gap:32px}
+#ce-app .ce-hero-icon{width:88px;height:88px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:40px;background:var(--cat-bg);border:1px solid var(--cat-color);box-shadow:0 0 40px -8px var(--cat-color);flex-shrink:0}
+#ce-app .ce-hero-cat{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-3);font-weight:600;margin-bottom:6px}
+#ce-app .ce-hero-title{font-size:clamp(32px,4.5vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:8px}
+#ce-app .ce-hero-tag{font-size:16px;color:var(--text-2)}
+
+/* ===== BENTO ===== */
+#ce-app .ce-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:20px}
+#ce-app .ce-bento-box{padding:32px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(20px);display:flex;flex-direction:column;animation:ce-fade-up .5s cubic-bezier(.16,1,.3,1) both}
+#ce-app .ce-bento-title{font-size:12px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ce-app .ce-bento-title .ce-hint{font-size:10px;opacity:.5;text-transform:none;letter-spacing:0;font-weight:400}
+#ce-app .col-4{grid-column:span 4}
+#ce-app .col-6{grid-column:span 6}
+#ce-app .col-8{grid-column:span 8}
+#ce-app .col-12{grid-column:span 12}
+@media (max-width:900px){
+  #ce-app .col-4,#ce-app .col-6,#ce-app .col-8{grid-column:span 12}
+  #ce-app .ce-hero-content{flex-direction:column;align-items:flex-start;gap:20px}
+  #ce-app .ce-hero-card{padding:32px}
+  #ce-app .ce-bento-box{padding:24px}
+}
+
+/* ===== METRICS ===== */
+#ce-app .ce-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#ce-app .ce-metric{display:flex;flex-direction:column;gap:6px}
+#ce-app .ce-metric-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-weight:600}
+#ce-app .ce-metric-val{font-size:22px;font-weight:800;letter-spacing:-.01em;font-family:'JetBrains Mono',monospace}
+#ce-app .ce-metric-val small{font-size:13px;color:var(--text-3);font-weight:500}
+@media (max-width:600px){#ce-app .ce-metrics{grid-template-columns:repeat(2,1fr);gap:20px}}
+#ce-app .ce-source{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em;margin-top:auto;padding-top:24px;text-align:right;line-height:1.7}
+
+/* ===== PRO/CON ===== */
+#ce-app .ce-pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#ce-app .ce-pc-box{padding:24px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)}
+#ce-app .ce-pc-title{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:6px}
+#ce-app .ce-pc-title.pro{color:#4ADE80}
+#ce-app .ce-pc-title.con{color:#FB7185}
+#ce-app .ce-pc-item{font-size:14px;margin-bottom:14px;padding-left:22px;position:relative;color:var(--text-2);line-height:1.55}
+#ce-app .ce-pc-item::before{content:'→';position:absolute;left:0;font-weight:700;font-family:'JetBrains Mono',monospace;font-size:13px}
+#ce-app .ce-pc-box.pro .ce-pc-item::before{color:#4ADE80}
+#ce-app .ce-pc-box.con .ce-pc-item::before{color:#FB7185}
+#ce-app .ce-pc-item:last-child{margin-bottom:0}
+@media (max-width:700px){#ce-app .ce-pc-grid{grid-template-columns:1fr;gap:16px}}
+
+/* ===== CHARTS ===== */
+#ce-app .ce-chart-svg{width:100%;height:auto;display:block;overflow:visible}
+#ce-app .ce-chart-wrap{padding-top:8px;flex:1;display:flex;flex-direction:column;justify-content:center}
+#ce-app .ce-chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12px;color:var(--text-2)}
+#ce-app .ce-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+#ce-app .ce-chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#ce-app .ce-axis-label{font-size:10px;fill:#6B6B80;font-weight:600}
+#ce-app .ce-value-label{font-size:11px;fill:#F4F4F8;font-weight:700;font-family:'JetBrains Mono',monospace}
+#ce-app .ce-salary-chart{display:flex;align-items:flex-end;gap:20px;height:220px;padding-top:20px}
+#ce-app .ce-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;height:100%}
+#ce-app .ce-bar{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--cat-color),rgba(255,255,255,.02));min-height:4px;transition:height 1s cubic-bezier(.4,0,.2,1);box-shadow:0 0 24px -4px var(--cat-color);position:relative;transform-origin:bottom;animation:ce-bar-grow .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes ce-bar-grow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+#ce-app .ce-bar-val{font-size:12.5px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--text)}
+#ce-app .ce-bar-label{font-size:11.5px;color:var(--text-3);font-weight:600;text-align:center}
+#ce-app .ce-radar-wrap{display:grid;place-items:center;padding:8px 0}
+#ce-app .ce-radar-poly{animation:ce-radar-in .8s cubic-bezier(.16,1,.3,1) both;transform-origin:center}
+@keyframes ce-radar-in{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+#ce-app .ce-radar-label{font-size:9.5px;fill:#A1A1B5;font-weight:600}
+#ce-app .ce-gauge-wrap{display:grid;place-items:center;padding:8px 0 0}
+#ce-app .ce-gauge-svg{width:100%;max-width:280px;height:auto}
+#ce-app .ce-donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+#ce-app .ce-donut-svg{width:180px;height:180px;flex-shrink:0}
+#ce-app .ce-donut-legend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:10px}
+#ce-app .ce-donut-row{display:flex;align-items:center;gap:10px;font-size:13px}
+#ce-app .ce-donut-row i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+#ce-app .ce-donut-row span{color:var(--text-2);flex:1}
+#ce-app .ce-donut-row strong{color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:600}
+#ce-app .ce-roadmap{display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#ce-app .ce-roadmap-step{flex:1;min-width:120px;position:relative;padding-right:16px}
+#ce-app .ce-roadmap-step:last-child{padding-right:0}
+#ce-app .ce-roadmap-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--cat-bg);border:1px solid var(--cat-color);position:relative;z-index:1}
+#ce-app .ce-roadmap-line{position:absolute;top:16px;left:32px;right:0;height:2px;background:linear-gradient(90deg,var(--cat-color),rgba(255,255,255,.06));opacity:.4}
+#ce-app .ce-roadmap-step:last-child .ce-roadmap-line{display:none}
+#ce-app .ce-roadmap-title{font-size:13px;font-weight:600;margin-top:12px;color:var(--text)}
+#ce-app .ce-roadmap-desc{font-size:11.5px;color:var(--text-3);margin-top:2px;line-height:1.4}
+#ce-app .ce-roadmap-dur{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--cat-bg);color:var(--cat-color);font-family:'JetBrains Mono',monospace}
+#ce-app .ce-tags{display:flex;flex-wrap:wrap;gap:8px}
+#ce-app .ce-tag{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12.5px;font-weight:500;color:var(--text-2);transition:all .2s}
+#ce-app .ce-tag:hover{background:rgba(255,255,255,.08);border-color:var(--cat-color);color:var(--text);transform:translateY(-1px)}
+#ce-app .ce-ai-risk{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+#ce-app .ce-ai-risk-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 12px currentColor;flex-shrink:0}
+#ce-app .ce-ai-risk.low{color:#4ADE80}
+#ce-app .ce-ai-risk.medium{color:#FCD34D}
+#ce-app .ce-ai-risk.high{color:#FB7185}
+#ce-app .ce-ai-text{font-size:14.5px;color:var(--text-2);line-height:1.7}
+
+/* ===== AI CARD ===== */
+#ce-app .ce-ai-card{grid-column:1 / -1;padding:60px 40px;border-radius:24px;background:rgba(255,255,255,.03);border:1px dashed rgba(124,58,237,.5);backdrop-filter:blur(20px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;animation:ce-fade-up .5s cubic-bezier(.16,1,.3,1) both;position:relative;overflow:hidden}
+#ce-app .ce-ai-card::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.3),transparent 70%);filter:blur(60px);pointer-events:none;animation:ce-pulse-slow 4s ease-in-out infinite}
+@keyframes ce-pulse-slow{0%,100%{opacity:.5}50%{opacity:1}}
+#ce-app .ce-ai-icon{font-size:56px;position:relative;z-index:1}
+#ce-app .ce-ai-card h2{font-size:26px;font-weight:800;letter-spacing:-.02em;position:relative;z-index:1}
+#ce-app .ce-ai-card p{font-size:15px;color:var(--text-2);max-width:520px;line-height:1.6;position:relative;z-index:1}
+#ce-app .ce-ai-form{display:flex;gap:10px;position:relative;z-index:1;flex-wrap:wrap;justify-content:center;width:100%;max-width:520px}
+#ce-app .ce-ai-form input{flex:1;min-width:220px;height:50px;padding:0 18px;border-radius:12px;background:rgba(18,18,26,.7);border:1px solid var(--border);color:var(--text);font-size:14px;outline:none;transition:all .2s;font-family:'JetBrains Mono',monospace}
+#ce-app .ce-ai-form input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 4px rgba(124,58,237,.15)}
+#ce-app .ce-ai-form input::placeholder{color:var(--text-3)}
+#ce-app .ce-ai-form .ce-btn{height:50px;padding:0 24px;border-radius:12px}
+#ce-app .ce-ai-note{font-size:11.5px;color:var(--text-3);position:relative;z-index:1}
+#ce-app .ce-ai-note a{color:#A78BFA}
+#ce-app .ce-loading-bars{display:flex;gap:6px;align-items:flex-end;height:30px;margin-top:8px}
+#ce-app .ce-loading-bars span{width:6px;background:#A78BFA;border-radius:3px;animation:ce-bar-bounce 1.2s ease-in-out infinite}
+#ce-app .ce-loading-bars span:nth-child(1){animation-delay:0s}
+#ce-app .ce-loading-bars span:nth-child(2){animation-delay:.15s}
+#ce-app .ce-loading-bars span:nth-child(3){animation-delay:.3s}
+#ce-app .ce-loading-bars span:nth-child(4){animation-delay:.45s}
+@keyframes ce-bar-bounce{0%,100%{height:8px;opacity:.4}50%{height:30px;opacity:1}}
+
+/* ===== FEATURES ===== */
+#ce-app .ce-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:60px 0 40px}
+#ce-app .ce-feature{padding:24px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(20px);transition:all .3s}
+#ce-app .ce-feature:hover{transform:translateY(-4px);border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.05);box-shadow:0 20px 40px -12px rgba(124,58,237,.3)}
+#ce-app .ce-feature-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(34,211,238,.15));border:1px solid rgba(255,255,255,.08)}
+#ce-app .ce-feature-icon svg{width:20px;height:20px;color:#A78BFA}
+#ce-app .ce-feature h3{font-size:15px;font-weight:600;margin-bottom:6px}
+#ce-app .ce-feature p{font-size:13.5px;color:var(--text-2);line-height:1.55}
+
+/* ===== FOOTER ===== */
+#ce-app .ce-footer{padding:40px 0 60px;text-align:center;color:var(--text-3);font-size:13px;border-top:1px solid rgba(255,255,255,.04);margin-top:40px}
+#ce-app .ce-footer strong{color:var(--text-2);font-weight:600}
+
+/* ===== LIST VIEW (Careers tab) ===== */
+#ce-app .ce-list-header{text-align:center;margin-bottom:28px}
+#ce-app .ce-list-header h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+#ce-app .ce-list-header p{color:var(--text-2);font-size:15px;max-width:540px;margin:0 auto}
+#ce-app .ce-list-search-wrap{max-width:560px;margin:0 auto 24px}
+#ce-app .ce-list-search-wrap .ce-input{height:52px}
+#ce-app .ce-list-table-wrap{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden;backdrop-filter:blur(20px)}
+#ce-app .ce-list-table{width:100%;border-collapse:collapse;font-size:14px}
+#ce-app .ce-list-table thead th{text-align:left;padding:16px 20px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:700;background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;user-select:none;transition:color .2s}
+#ce-app .ce-list-table thead th:hover{color:var(--text)}
+#ce-app .ce-list-table tbody tr{cursor:pointer;transition:background .2s;border-bottom:1px solid rgba(255,255,255,.04)}
+#ce-app .ce-list-table tbody tr:last-child{border-bottom:none}
+#ce-app .ce-list-table tbody tr:hover{background:rgba(124,58,237,.06)}
+#ce-app .ce-list-table td{padding:16px 20px;color:var(--text-2);vertical-align:middle}
+#ce-app .ce-list-table td.ce-list-name{color:var(--text);font-weight:600;display:flex;align-items:center;gap:10px}
+#ce-app .ce-list-table .ce-list-icon{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;background:var(--cat-bg);border:1px solid var(--cat-color);flex-shrink:0}
+#ce-app .ce-list-table .ce-list-cat{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;background:var(--cat-bg);color:var(--cat-color);border:1px solid var(--cat-color);white-space:nowrap}
+#ce-app .ce-list-table .ce-list-salary{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);white-space:nowrap}
+#ce-app .ce-list-table .ce-list-demand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+#ce-app .ce-list-table .ce-list-demand-dot{width:7px;height:7px;border-radius:50%}
+#ce-app .ce-list-table .ce-list-demand.VeryHigh{color:#4ADE80}
+#ce-app .ce-list-table .ce-list-demand.VeryHigh .ce-list-demand-dot{background:#4ADE80;box-shadow:0 0 8px #4ADE80}
+#ce-app .ce-list-table .ce-list-demand.High{color:#22D3EE}
+#ce-app .ce-list-table .ce-list-demand.High .ce-list-demand-dot{background:#22D3EE}
+#ce-app .ce-list-table .ce-list-demand.Medium{color:#FBBF24}
+#ce-app .ce-list-table .ce-list-demand.Medium .ce-list-demand-dot{background:#FBBF24}
+#ce-app .ce-list-table .ce-list-demand.Low{color:#6B6B80}
+#ce-app .ce-list-table .ce-list-demand.Low .ce-list-demand-dot{background:#6B6B80}
+#ce-app .ce-list-table .ce-list-demand.Exploding{color:#A78BFA}
+#ce-app .ce-list-table .ce-list-demand.Exploding .ce-list-demand-dot{background:#A78BFA;box-shadow:0 0 8px #A78BFA}
+#ce-app .ce-list-table .ce-list-demand.NA{color:#6B6B80}
+#ce-app .ce-list-table .ce-list-demand.NA .ce-list-demand-dot{background:#6B6B80}
+#ce-app .ce-list-table .ce-list-diff{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;white-space:nowrap}
+#ce-app .ce-list-table .ce-list-diff-bar{width:60px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#ce-app .ce-list-table .ce-list-diff-bar span{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cat-color),#FB7185)}
+@media (max-width:768px){
+  #ce-app .ce-list-table thead{display:none}
+  #ce-app .ce-list-table,#ce-app .ce-list-table tbody,#ce-app .ce-list-table tr,#ce-app .ce-list-table td{display:block;width:100%}
+  #ce-app .ce-list-table tr{padding:16px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+  #ce-app .ce-list-table td{padding:6px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #ce-app .ce-list-table td.ce-list-name{display:flex;justify-content:flex-start;font-size:15px;margin-bottom:6px}
+  #ce-app .ce-list-table td::before{content:attr(data-label);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);font-weight:700}
+  #ce-app .ce-list-table td.ce-list-name::before{display:none}
+}
+
+/* ===== GLOBAL VIEW (country demand & pay) ===== */
+#ce-app .ce-global-header{text-align:center;margin-bottom:32px}
+#ce-app .ce-global-header h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+#ce-app .ce-global-header p{color:var(--text-2);font-size:15px;max-width:540px;margin:0 auto}
+#ce-app .ce-global-select-wrap{max-width:560px;margin:0 auto 32px;padding:24px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+#ce-app .ce-global-select{display:flex;flex-direction:column;gap:8px}
+#ce-app .ce-global-select label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-weight:700}
+#ce-app .ce-global-select select{background:#12121A;border:1px solid var(--border);color:var(--text);padding:14px 42px 14px 16px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A1A1B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat:no-repeat;background-position:right 16px center}
+#ce-app .ce-global-select select:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 3px rgba(124,58,237,.15);outline:none}
+#ce-app .ce-global-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+@media (max-width:900px){#ce-app .ce-global-grid{grid-template-columns:1fr}}
+#ce-app .ce-global-card{padding:28px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(20px);animation:ce-fade-up .5s cubic-bezier(.16,1,.3,1) both}
+#ce-app .ce-global-card-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-3);margin-bottom:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#ce-app .ce-global-card-title .ce-hint{font-size:10px;opacity:.5;text-transform:none;letter-spacing:0;font-weight:400;margin-left:auto}
+#ce-app .ce-country-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+#ce-app .ce-country-row:last-child{border-bottom:none}
+#ce-app .ce-country-rank{width:24px;font-size:12px;font-weight:700;color:var(--text-3);font-family:'JetBrains Mono',monospace;flex-shrink:0;text-align:center}
+#ce-app .ce-country-rank.top{color:var(--cat-color);font-size:14px}
+#ce-app .ce-country-flag{font-size:22px;line-height:1;flex-shrink:0}
+#ce-app .ce-country-info{flex:1;min-width:0}
+#ce-app .ce-country-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}
+#ce-app .ce-country-bar-wrap{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+#ce-app .ce-country-bar{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cat-color),rgba(255,255,255,.04));transition:width .8s cubic-bezier(.16,1,.3,1)}
+#ce-app .ce-country-value{font-size:12.5px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--text);white-space:nowrap;flex-shrink:0}
+#ce-app .ce-country-demand-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;white-space:nowrap}
+#ce-app .ce-country-demand-badge.VeryHigh{background:rgba(74,222,128,.15);color:#4ADE80}
+#ce-app .ce-country-demand-badge.High{background:rgba(34,211,238,.15);color:#22D3EE}
+#ce-app .ce-country-demand-badge.Medium{background:rgba(251,191,36,.15);color:#FBBF24}
+#ce-app .ce-country-demand-badge.Low{background:rgba(107,107,128,.15);color:#6B6B80}
+
+/* ===== COMPARE ===== */
+#ce-app .ce-compare-header{text-align:center;margin-bottom:36px}
+#ce-app .ce-compare-header h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+#ce-app .ce-compare-header p{color:var(--text-2);font-size:15px;max-width:520px;margin:0 auto}
+#ce-app .ce-compare-picker{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-bottom:32px;padding:24px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+#ce-app .ce-compare-select{display:flex;flex-direction:column;gap:8px}
+#ce-app .ce-compare-select label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-weight:700}
+#ce-app .ce-compare-select select{background:#12121A;border:1px solid var(--border);color:var(--text);padding:12px 42px 12px 16px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A1A1B5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+  background-repeat:no-repeat;background-position:right 14px center}
+#ce-app .ce-compare-select select:focus{border-color:rgba(124,58,237,.6);outline:none}
+#ce-app .ce-compare-vs{font-weight:900;font-size:14px;color:var(--text-3);padding:0 8px;text-align:center}
+#ce-app .ce-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+#ce-app .ce-compare-col{padding:24px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+#ce-app .ce-compare-col-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.06)}
+#ce-app .ce-compare-col-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--cat-bg);border:1px solid var(--cat-color);flex-shrink:0}
+#ce-app .ce-compare-col-title{font-size:17px;font-weight:700}
+#ce-app .ce-compare-col-cat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:600;margin-top:2px}
+#ce-app .ce-compare-metric{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13.5px;gap:12px}
+#ce-app .ce-compare-metric:last-child{border-bottom:none}
+#ce-app .ce-compare-metric span{color:var(--text-2)}
+#ce-app .ce-compare-metric strong{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);white-space:nowrap}
+#ce-app .ce-compare-table{width:100%;border-collapse:collapse;font-size:14px}
+#ce-app .ce-compare-table th{padding:14px 16px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);font-weight:700;border-bottom:1px solid rgba(255,255,255,.08)}
+#ce-app .ce-compare-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text-2)}
+#ce-app .ce-compare-table td:first-child{color:var(--text);font-weight:600}
+#ce-app .ce-compare-table td.win{color:#4ADE80;font-weight:700}
+#ce-app .ce-compare-table td.lose{color:#FB7185}
+@media (max-width:700px){
+  #ce-app .ce-compare-grid{grid-template-columns:1fr}
+  #ce-app .ce-compare-picker{grid-template-columns:1fr;gap:12px}
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:900px){
+  #ce-app .ce-nav-inner{flex-wrap:wrap}
+  #ce-app .ce-nav-links{overflow-x:auto;width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  #ce-app .ce-nav-links::-webkit-scrollbar{display:none}
+  #ce-app .ce-nav-links a{font-size:13px;padding:8px 11px}
+}
+@media (max-width:768px){
+  #ce-app .ce-hero{padding:60px 0 40px}
+  #ce-app .ce-setup{padding:24px}
+  #ce-app .ce-grid{grid-template-columns:1fr}
+  #ce-app .ce-search-row{flex-direction:column}
+  #ce-app .ce-search-row .ce-btn{width:100%}
+  #ce-app .ce-roadmap{overflow-x:auto}
+  #ce-app .ce-roadmap-step{min-width:140px}
+}
+@media (max-width:480px){
+  #ce-app .ce-container{padding:0 16px}
+  #ce-app .ce-hero-card{padding:24px}
+  #ce-app .ce-hero-icon{width:64px;height:64px;font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ce-app *,#ce-app *::before,#ce-app *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+
+<div class="ce-mesh" aria-hidden="true"></div>
+
+<nav class="ce-nav">
+  <div class="ce-container ce-nav-inner">
+    <a class="ce-logo" onclick="renderHome();return false;">
+      <div class="ce-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"></path></svg></div>
+      <span>Career Explorer</span>
+    </a>
+    <div class="ce-nav-links">
+      <a id="ce-nav-explore" class="ce-nav-active" onclick="renderHome();return false;">Explore</a>
+      <a id="ce-nav-list" onclick="openListView();return false;">Careers</a>
+      <a id="ce-nav-global" onclick="openGlobalView();return false;">Global</a>
+      <a id="ce-nav-compare" onclick="openCompare();return false;">Compare</a>
+      <a class="ce-btn ce-btn-primary" onclick="promptAI();return false;" style="padding:9px 16px;font-size:13px;margin-left:4px;">✨ Ask AI</a>
+    </div>
+  </div>
+</nav>
+
+<section class="ce-container">
+  <div class="ce-hero">
+    <div class="ce-badge"><span class="ce-badge-dot"></span>46+ careers · Entry-level salary data · 2024–25</div>
+    <h1 class="ce-h1">Explore your future.<br><span class="ce-gradient-text">Choose wisely.</span></h1>
+    <p class="ce-subtitle">Salaries that reflect what employers actually pay fresh graduates in Pakistan — not blended survey averages. Search the index, compare careers, or browse by category.</p>
+  </div>
+
+  <div id="ce-setup-anchor"></div>
+  <div class="ce-setup ce-glass">
+    <div class="ce-setup-section">
+      <div class="ce-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        Search the index
+      </div>
+      <div class="ce-search-row">
+        <input class="ce-input" id="ce-search" type="text" placeholder="Try 'software', 'doctor', 'lawyer'..." maxlength="80" autocomplete="off">
+        <button class="ce-btn ce-btn-primary" onclick="promptAI()">✨ Ask AI</button>
+      </div>
+      <div class="ce-chips" id="ce-suggestions"></div>
+    </div>
+    <div class="ce-divider"></div>
+    <div class="ce-setup-section">
+      <div class="ce-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        Browse by category
+      </div>
+      <div class="ce-chips" id="ce-cats-bar"></div>
+    </div>
+    <div id="ce-error" class="ce-error" style="display:none;"></div>
+  </div>
+</section>
+
+<section class="ce-container" style="padding-top:48px;">
+  <div id="ce-main"></div>
+</section>
+
+<section class="ce-container" id="ce-how">
+  <div class="ce-features">
+    <div class="ce-feature">
+      <div class="ce-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg></div>
+      <h3>Entry-level pay, not inflated averages</h3>
+      <p>Starting salaries reflect actual job postings on Indeed PK, Rozee.pk and LinkedIn. The average monthly wage in Pakistan is around Rs 39,000.</p>
+    </div>
+    <div class="ce-feature">
+      <div class="ce-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div>
+      <h3>46+ careers</h3>
+      <p>From medicine to hospitality — each dossier includes salary, study time, trade-offs, outlook, roadmaps and interactive charts.</p>
+    </div>
+    <div class="ce-feature">
+      <div class="ce-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"></path></svg></div>
+      <h3>AI that always responds</h3>
+      <p>Search any career — even ones outside the index. The AI generates a complete profile, with a built-in fallback when the API is unavailable.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="ce-footer">
+  <div class="ce-container">
+    <strong>Career Explorer</strong> · Explore your future. Choose wisely.<br>
+    Figures are 2024–25 entry-level estimates, not financial advice.
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]; }); }
+  function fmt(v) {
+    if (v >= 1000000) return (v / 1000000).toFixed(1).replace('.0','') + 'M';
+    if (v >= 1000) return Math.round(v / 1000) + 'k';
+    return String(v);
+  }
+  function hexA(hex, a) {
+    hex = hex.replace('#', '');
+    var r = parseInt(hex.substring(0,2), 16), g = parseInt(hex.substring(2,4), 16), b = parseInt(hex.substring(4,6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function $(s) { return document.querySelector(s); }
+
+  var CATEGORIES = {
+    medicine:    { name: "Medicine",    color: "#34D399", icon: "🩺" },
+    tech:        { name: "Technology",  color: "#22D3EE", icon: "💻" },
+    business:    { name: "Business",    color: "#FBBF24", icon: "💼" },
+    creative:    { name: "Creative",    color: "#F472B6", icon: "🎨" },
+    engineering: { name: "Engineering", color: "#F59E0B", icon: "🏗️" },
+    law:         { name: "Law",         color: "#A78BFA", icon: "⚖️" },
+    science:     { name: "Science",     color: "#2DD4BF", icon: "🔬" },
+    hospitality: { name: "Hospitality", color: "#60A5FA", icon: "✈️" }
+  };
+
+  var INDUSTRIES = {
+    medicine: [ { name: 'Hospitals & Clinics', pct: 40 }, { name: 'Private Practice', pct: 25 }, { name: 'Pharma & Research', pct: 15 }, { name: 'NGOs & Public Health', pct: 12 }, { name: 'Academia', pct: 8 } ],
+    tech: [ { name: 'Software Companies', pct: 40 }, { name: 'Fintech & Banking', pct: 20 }, { name: 'E-commerce', pct: 15 }, { name: 'Startups', pct: 15 }, { name: 'Government & Defense', pct: 10 } ],
+    business: [ { name: 'Corporations', pct: 35 }, { name: 'Banking & Finance', pct: 25 }, { name: 'Consulting', pct: 20 }, { name: 'Startups', pct: 12 }, { name: 'Government', pct: 8 } ],
+    creative: [ { name: 'Agencies', pct: 35 }, { name: 'Freelance', pct: 30 }, { name: 'In-house Teams', pct: 20 }, { name: 'Media & Entertainment', pct: 15 } ],
+    engineering: [ { name: 'Construction', pct: 30 }, { name: 'Manufacturing', pct: 25 }, { name: 'Energy & Utilities', pct: 20 }, { name: 'Government', pct: 15 }, { name: 'Consulting', pct: 10 } ],
+    law: [ { name: 'Corporate Firms', pct: 40 }, { name: 'Private Practice', pct: 30 }, { name: 'Government', pct: 20 }, { name: 'NGOs', pct: 10 } ],
+    science: [ { name: 'Research Labs', pct: 35 }, { name: 'Pharma & Biotech', pct: 25 }, { name: 'Academia', pct: 20 }, { name: 'Government', pct: 12 }, { name: 'Industry R&D', pct: 8 } ],
+    hospitality: [ { name: 'Hotels & Resorts', pct: 40 }, { name: 'Airlines', pct: 20 }, { name: 'Restaurants', pct: 20 }, { name: 'Tourism', pct: 12 }, { name: 'Events', pct: 8 } ]
+  };
+
+  var COUNTRY_DATA = {
+    medicine: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'Very High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'Very High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'Very High' },
+        { country: 'Australia', flag: '🇦🇺', level: 'Very High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'High' },
+        { country: 'Saudi Arabia', flag: '🇸🇦', level: 'High' },
+        { country: 'UAE', flag: '🇦🇪', level: 'High' },
+        { country: 'Ireland', flag: '🇮🇪', level: 'High' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [180000, 350000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [150000, 300000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [120000, 250000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [110000, 220000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [100000, 200000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [90000, 180000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [80000, 160000] },
+        { country: 'Saudi Arabia', flag: '🇸🇦', usd: [70000, 150000] }
+      ]
+    },
+    tech: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'Very High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'Very High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'High' },
+        { country: 'Australia', flag: '🇦🇺', level: 'High' },
+        { country: 'UAE', flag: '🇦🇪', level: 'High' },
+        { country: 'Singapore', flag: '🇸🇬', level: 'High' },
+        { country: 'Netherlands', flag: '🇳🇱', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [95000, 180000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [90000, 160000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [75000, 130000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [70000, 120000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [60000, 110000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [55000, 100000] },
+        { country: 'Singapore', flag: '🇸🇬', usd: [50000, 95000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [45000, 90000] }
+      ]
+    },
+    business: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'Very High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'Very High' },
+        { country: 'UAE', flag: '🇦🇪', level: 'High' },
+        { country: 'Singapore', flag: '🇸🇬', level: 'High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'Medium' },
+        { country: 'Australia', flag: '🇦🇺', level: 'Medium' },
+        { country: 'Saudi Arabia', flag: '🇸🇦', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [85000, 170000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [80000, 150000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [60000, 120000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [55000, 110000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [55000, 105000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [50000, 100000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [45000, 90000] },
+        { country: 'Singapore', flag: '🇸🇬', usd: [45000, 90000] }
+      ]
+    },
+    creative: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'Medium' },
+        { country: 'Australia', flag: '🇦🇺', level: 'Medium' },
+        { country: 'UAE', flag: '🇦🇪', level: 'Medium' },
+        { country: 'Japan', flag: '🇯🇵', level: 'Medium' },
+        { country: 'Netherlands', flag: '🇳🇱', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [60000, 120000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [40000, 85000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [40000, 80000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [40000, 80000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [45000, 85000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [35000, 70000] },
+        { country: 'Japan', flag: '🇯🇵', usd: [35000, 70000] },
+        { country: 'Netherlands', flag: '🇳🇱', usd: [35000, 70000] }
+      ]
+    },
+    engineering: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'Very High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'Very High' },
+        { country: 'Australia', flag: '🇦🇺', level: 'High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'High' },
+        { country: 'UAE', flag: '🇦🇪', level: 'High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'High' },
+        { country: 'Saudi Arabia', flag: '🇸🇦', level: 'Medium' },
+        { country: 'Netherlands', flag: '🇳🇱', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [80000, 150000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [80000, 140000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [70000, 120000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [65000, 110000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [60000, 110000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [55000, 100000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [45000, 90000] },
+        { country: 'Saudi Arabia', flag: '🇸🇦', usd: [45000, 85000] }
+      ]
+    },
+    law: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'Very High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'High' },
+        { country: 'UAE', flag: '🇦🇪', level: 'High' },
+        { country: 'Singapore', flag: '🇸🇬', level: 'High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'Medium' },
+        { country: 'Germany', flag: '🇩🇪', level: 'Medium' },
+        { country: 'Australia', flag: '🇦🇺', level: 'Medium' },
+        { country: 'Hong Kong', flag: '🇭🇰', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [120000, 250000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [80000, 150000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [70000, 150000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [70000, 130000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [70000, 130000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [65000, 120000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [50000, 100000] },
+        { country: 'Singapore', flag: '🇸🇬', usd: [50000, 100000] }
+      ]
+    },
+    science: {
+      demand: [
+        { country: 'United States', flag: '🇺🇸', level: 'High' },
+        { country: 'Germany', flag: '🇩🇪', level: 'High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'High' },
+        { country: 'Canada', flag: '🇨🇦', level: 'Medium' },
+        { country: 'Australia', flag: '🇦🇺', level: 'Medium' },
+        { country: 'Switzerland', flag: '🇨🇭', level: 'Medium' },
+        { country: 'Japan', flag: '🇯🇵', level: 'Medium' },
+        { country: 'Netherlands', flag: '🇳🇱', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'United States', flag: '🇺🇸', usd: [70000, 130000] },
+        { country: 'Switzerland', flag: '🇨🇭', usd: [65000, 120000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [50000, 95000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [50000, 90000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [45000, 85000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [45000, 85000] },
+        { country: 'Japan', flag: '🇯🇵', usd: [40000, 75000] },
+        { country: 'Netherlands', flag: '🇳🇱', usd: [40000, 75000] }
+      ]
+    },
+    hospitality: {
+      demand: [
+        { country: 'UAE', flag: '🇦🇪', level: 'Very High' },
+        { country: 'Switzerland', flag: '🇨🇭', level: 'High' },
+        { country: 'United States', flag: '🇺🇸', level: 'High' },
+        { country: 'Australia', flag: '🇦🇺', level: 'High' },
+        { country: 'United Kingdom', flag: '🇬🇧', level: 'Medium' },
+        { country: 'Canada', flag: '🇨🇦', level: 'Medium' },
+        { country: 'Saudi Arabia', flag: '🇸🇦', level: 'Medium' },
+        { country: 'Singapore', flag: '🇸🇬', level: 'Medium' }
+      ],
+      pay: [
+        { country: 'Switzerland', flag: '🇨🇭', usd: [50000, 90000] },
+        { country: 'United States', flag: '🇺🇸', usd: [45000, 85000] },
+        { country: 'Australia', flag: '🇦🇺', usd: [40000, 75000] },
+        { country: 'UAE', flag: '🇦🇪', usd: [35000, 70000] },
+        { country: 'United Kingdom', flag: '🇬🇧', usd: [35000, 65000] },
+        { country: 'Canada', flag: '🇨🇦', usd: [35000, 65000] },
+        { country: 'Germany', flag: '🇩🇪', usd: [32000, 60000] },
+        { country: 'Singapore', flag: '🇸🇬', usd: [30000, 60000] }
+      ]
+    }
+  };
+
+  var CATEGORY_AVG_10YR = { medicine: 1100000, tech: 1400000, business: 1400000, creative: 950000, engineering: 1100000, law: 1500000, science: 1000000, hospitality: 1050000 };
+
+  var CAREERS = [
+    { id:"doctor", n:"Doctor (MBBS)", c:"medicine", t:"Diagnose, treat, and heal.", d:"Examines patients, diagnoses conditions, and prescribes treatment.", s:[480000,1200000,3500000], y:10, diff:10, sr:55, dem:"High", wlb:3, str:9, ai:"Low", out:"Demand will increase as population ages.", pros:["Deep respect and trust in society","High long-term earning potential","Job security never disappears","Global mobility (USMLE, PLAB)"], cons:["Extremely long study path (10+ years)","Brutal entry competition (MDCAT)","Terrible work-life balance","Emotional toll of dealing with death"], sk:["Clinical examination","Diagnostic reasoning","Pharmacology","Empathy"], emp:["Aga Khan University","Shaukat Khanum","Mayo Hospital","NHS (UK)"], src:["Express Tribune — house officers Rs 30k–45k/mo (Apr 2025)","Indeed PK — medical officer Rs 55k–65k/mo"] },
+    { id:"dentist", n:"Dentist (BDS)", c:"medicine", t:"Care for oral health and smiles.", d:"Diagnoses and treats issues with teeth, gums, and mouth.", s:[480000,1000000,2500000], y:4, diff:8, sr:60, dem:"High", wlb:7, str:5, ai:"Low", out:"High demand due to growing awareness of dental hygiene.", pros:["Excellent work-life balance","High private practice income potential","Low emergency call rate","Respected profession"], cons:["Expensive equipment setup","Physically demanding (back/neck strain)","Requires strong manual dexterity","Patient anxiety management"], sk:["Manual dexterity","Oral surgery","Patient care","Radiology"], emp:["Private Clinics","Dental Hospitals","NGO Clinics","Military"], src:["Market estimates 2024–25"] },
+    { id:"pharmacist", n:"Pharmacist (Pharm-D)", c:"medicine", t:"Experts in medications.", d:"Dispenses medication, advises on safe use, and manages pharmacy operations.", s:[480000,840000,1800000], y:5, diff:6, sr:65, dem:"Medium", wlb:8, str:4, ai:"Medium", out:"Role expanding into clinical pharmacy and patient counseling.", pros:["Low stress compared to other medical fields","Retail and clinical options","Good work-life balance","Community trust"], cons:["Salary ceiling compared to doctors","Standing all day (retail)","Risk of dispensing errors","Automation risk (robotic dispensing)"], sk:["Pharmacology","Attention to detail","Chemistry","Communication"], emp:["Fazal Din's","D Watson","Hospital Pharmacies","Pharma Companies"], src:["LinkedIn pharmacist salary thread 2025 (Rs 35k–70k/mo fresh)","Indeed PK Multan Rs 32k–70k/mo"] },
+    { id:"nurse", n:"Registered Nurse", c:"medicine", t:"The backbone of healthcare.", d:"Provides direct patient care, monitors vitals, and assists doctors.", s:[360000,600000,1200000], y:4, diff:6, sr:70, dem:"Very High", wlb:4, str:8, ai:"Low", out:"Massive global shortage means high demand worldwide.", pros:["Global demand (easy visas)","Highly respected and trusted","Numerous specialization paths","Job security"], cons:["Long, exhausting shifts (12 hours)","Emotionally draining","Physically demanding","Often underpaid locally"], sk:["Patient care","Emergency response","Empathy","Medical protocols"], emp:["Aga Khan","Shaukat Khanum","Liaquat National","Global Hospitals"], src:["Indeed PK — Family Hospital Lahore avg Rs 25,916/mo","iWork4Sindh staff nurse Rs 30k–45k/mo"] },
+    { id:"physiotherapist", n:"Physiotherapist (DPT)", c:"medicine", t:"Restore movement and function.", d:"Treats patients recovering from injuries or physical disabilities.", s:[420000,780000,1600000], y:5, diff:5, sr:60, dem:"High", wlb:7, str:5, ai:"Low", out:"High growth due to sports injuries and aging population.", pros:["Active, non-desk job","Build long-term patient relationships","Good work-life balance","Entrepreneurial (open own clinic)"], cons:["Physically exhausting work","Requires constant marketing if private","Patient compliance issues","Limited progression in local hospitals"], sk:["Anatomy","Manual therapy","Exercise prescription","Empathy"], emp:["Hospitals","Sports Academies","Rehab Centers","Private Clinics"], src:["Market estimates 2024–25"] },
+
+    { id:"software-engineer", n:"Software Engineer", c:"tech", t:"Build the software the world runs on.", d:"Designs, builds, tests, and maintains software applications.", s:[540000,1200000,3500000], y:4, diff:7, sr:65, dem:"Very High", wlb:6, str:6, ai:"Low", out:"Continuous evolution; AI increases productivity but doesn't replace engineers.", pros:["High earning potential (USD remote work)","Remote work freedom","Constant learning keeps it exciting","Startup opportunities"], cons:["Constant learning required (burnout)","Sedentary desk job","Imposter syndrome is common","On-call rotations"], sk:["Python/JS","System Design","Data Structures","Problem-solving"], emp:["Systems Ltd","10Pearls","Arbisoft","Google (Remote)"], src:["LinkedIn — interns unpaid/Rs 15k–25k; entry Rs 40k–60k/mo","HireOn fresh graduate Rs 40k–50k/mo"] },
+    { id:"data-scientist", n:"Data Scientist", c:"tech", t:"Turn raw data into decisions.", d:"Analyzes complex data to extract insights and build predictive models.", s:[780000,1600000,4000000], y:4, diff:8, sr:60, dem:"Very High", wlb:7, str:5, ai:"Low", out:"Data is the new oil; demand continues to explode.", pros:["High demand across all industries","Great work-life balance","Intellectually stimulating","High salary ceiling"], cons:["Requires continuous learning","Data cleaning is tedious","High expectations from business","Requires domain knowledge"], sk:["Python","SQL","Machine Learning","Statistics"], emp:["Careem","Systems Ltd","BairesDev","Meta"], src:["Indeed PK junior data scientist avg Rs 79,079/mo","Range Rs 65k–96k/mo"] },
+    { id:"ai-engineer", n:"AI/ML Engineer", c:"tech", t:"Train the brains of the future.", d:"Builds and deploys artificial intelligence and machine learning models.", s:[960000,2200000,5500000], y:4, diff:9, sr:50, dem:"Exploding", wlb:6, str:7, ai:"Low", out:"The fastest growing field in tech right now.", pros:["Highest paying tech role","Cutting-edge work","High global demand","Intellectually challenging"], cons:["Requires strong math foundation","High stress and burnout risk","Constant rapid changes in tech","High barrier to entry"], sk:["PyTorch/TensorFlow","Linear Algebra","Python","MLOps"], emp:["OpenAI","Google DeepMind","Fintech Startups","Systems Ltd"], src:["Market estimates 2024–25"] },
+    { id:"cybersecurity", n:"Cybersecurity Analyst", c:"tech", t:"Defend the digital world.", d:"Protects networks and systems from cyber threats and hackers.", s:[600000,1200000,3000000], y:4, diff:8, sr:55, dem:"Very High", wlb:5, str:7, ai:"Medium", out:"Critical demand as cyber warfare increases globally.", pros:["High demand globally","Clear certification path","Thrilling, investigative work","Security clearances open doors"], cons:["High stress during breaches","On-call availability required","Constant cat-and-mouse game","Can be tedious monitoring"], sk:["Network Security","Ethical Hacking","Cryptography","Linux"], emp:["FIA Cybercrime","Banks","IT Security Firms","Multinationals"], src:["Market estimates 2024–25"] },
+    { id:"ux-designer", n:"UX/UI Designer", c:"tech", t:"Design how the world clicks.", d:"Researches user behavior and designs intuitive digital interfaces.", s:[600000,1200000,2800000], y:3, diff:5, sr:60, dem:"High", wlb:7, str:4, ai:"Medium", out:"AI generates UI, but human empathy is needed for User Experience.", pros:["Creative and analytical balance","High demand in product companies","Remote opportunities","Focus on human psychology"], cons:["Subjective feedback from clients","Portfolio-dependent (no degree needed)","High competition on entry","AI automating basic UI design"], sk:["Figma","User Research","Wireframing","Prototyping"], emp:["Tkxel","Techlogix","Startups","Agencies"], src:["Indeed PK junior UX Rs 50k–100k/mo"] },
+    { id:"game-developer", n:"Game Developer", c:"tech", t:"Build worlds players live in.", d:"Designs and programs video games for console, PC, and mobile.", s:[540000,1200000,2800000], y:4, diff:7, sr:55, dem:"High", wlb:4, str:7, ai:"Medium", out:"Mobile gaming and indie scene growing fast in Pakistan.", pros:["Creative and technical blend","Huge global industry","Indie publishing possible","Strong community"], cons:["Crunch culture (long hours)","High competition globally","Unstable income on indie path","Requires multidisciplinary skills"], sk:["Unity","C# / C++","Game Design","Math"], emp:["Indie Studios","Freelance (Roblox/Steam)","Outsourcing Firms"], src:["Market estimates 2024–25"] },
+    { id:"product-manager", n:"Product Manager", c:"tech", t:"The CEO of a product.", d:"Owns a product's strategy, roadmap, and cross-functional execution.", s:[720000,1800000,4200000], y:4, diff:8, sr:55, dem:"Very High", wlb:6, str:7, ai:"Medium", out:"Every tech company needs someone to connect business and technology.", pros:["High ownership and influence","Excellent career growth","Balances strategy and execution","High compensation"], cons:["Responsible for everything, controls little","High stress from stakeholders","Ambiguous role definition","Requires deep product instinct"], sk:["Roadmapping","User Research","Analytics","Leadership"], emp:["Careem","Systems Ltd","Bazaar","Sastaticket"], src:["Market estimates 2024–25"] },
+
+    { id:"chartered-accountant", n:"Chartered Accountant (CA)", c:"business", t:"The financial architects.", d:"Audits, advises on finance, and manages accounts for organizations.", s:[900000,2000000,4500000], y:5, diff:9, sr:35, dem:"High", wlb:4, str:8, ai:"Medium", out:"Advisory and strategy roles will remain human-led.", pros:["Prestige and respect (CA title)","High earnings at multinationals","Global mobility (ICAP recognized)","Entrepreneurial path"], cons:["Extremely difficult exams (20-35% pass rate)","Long articleship with low stipend (Rs 25k–50k/mo)","Very long qualification path","Brutal busy seasons"], sk:["IFRS","Auditing","Tax law","Financial modeling"], emp:["Deloitte","KPMG","EY","PwC"], src:["Payscale chartered accountant median Rs 983k/yr","iWork4Sindh senior accountant Rs 150k–165k/mo"] },
+    { id:"financial-analyst", n:"Financial Analyst", c:"business", t:"Guide investments and analyze markets.", d:"Evaluates financial data to help businesses make investment decisions.", s:[840000,1600000,3800000], y:4, diff:7, sr:55, dem:"High", wlb:5, str:7, ai:"Medium", out:"AI automates data gathering, but strategy remains human.", pros:["High earning potential","Prestige in banking/corporate","Clear career progression","Intellectual challenge"], cons:["High stress during earnings season","Long hours in investment banking","Requires constant market awareness","Automation risk on entry-level"], sk:["Excel","Financial Modeling","Valuation","SQL"], emp:["Goldman Sachs","JP Morgan","Engro","Habib Bank"], src:["Indeed PK financial analyst ranges widely; entry-level Rs 70k–100k/mo"] },
+    { id:"digital-marketer", n:"Digital Marketer", c:"business", t:"Scale brands in the digital age.", d:"Uses data, SEO, and social media to drive traffic and sales.", s:[600000,1200000,2800000], y:3, diff:4, sr:60, dem:"High", wlb:6, str:5, ai:"Medium", out:"AI generates content, but strategy and analytics drive success.", pros:["Fast-paced and creative","Easy entry via freelance","High ROI creates fast career growth","Remote work friendly"], cons:["Constant algorithm changes","High pressure to deliver ROI","Many 'gurus' dilute the market","Can feel spammy or repetitive"], sk:["SEO","Paid Ads","Analytics","Content Strategy"], emp:["Agencies","E-commerce Brands","Tech Startups","Freelance"], src:["Indeed PK digital marketer Rs 40k–89k/mo","iWork4Sindh specialist Rs 40k–50k/mo"] },
+    { id:"hr-manager", n:"HR Manager", c:"business", t:"Manage the most important asset: people.", d:"Oversees hiring, employee relations, payroll, and company culture.", s:[540000,1000000,2200000], y:4, diff:5, sr:55, dem:"Medium", wlb:7, str:5, ai:"Medium", out:"AI helps with screening, but human connection remains key.", pros:["Focus on people and culture","Stable office environment","Good work-life balance","High impact on company success"], cons:["Dealing with employee grievances","Can be administrative heavy","Lack of respect compared to revenue roles","Difficult layoffs during downturns"], sk:["Recruiting","Conflict Resolution","Labor Law","Empathy"], emp:["Multinationals","Tech Firms","FMCG Companies","Startups"], src:["Market estimates 2024–25"] },
+    { id:"entrepreneur", n:"Startup Founder", c:"business", t:"Build your own empire.", d:"Launches and scales a business venture to solve a market problem.", s:[0,1200000,40000000], y:0, diff:10, sr:10, dem:"N/A", wlb:2, str:10, ai:"Low", out:"The ultimate career path for those who want autonomy.", pros:["Unlimited earning potential","Full autonomy and freedom","Deep personal satisfaction","Create jobs for others"], cons:["Extremely high failure rate (90%)","Massive stress and uncertainty","No work-life balance initially","Financial instability"], sk:["Leadership","Sales","Fundraising","Resilience"], emp:["Your Own Company"], src:["Global Startup Ecosystem 2024"] },
+    { id:"investment-banker", n:"Investment Banker", c:"business", t:"Move capital, close deals.", d:"Advises on M&A, raises capital, and structures corporate finance deals.", s:[1200000,2800000,7000000], y:4, diff:9, sr:40, dem:"Medium", wlb:2, str:9, ai:"Medium", out:"Deal-making stays human, but analytics layers automate.", pros:["Highest early-career compensation","Elite exit opportunities","Global mobility","Steep learning curve"], cons:["Brutal hours (80–100/week)","High burnout rate","Extremely competitive","Limited life outside work"], sk:["Financial Modeling","M&A","Excel","Client Relations"], emp:["JP Morgan","Goldman Sachs","Bank of America","Local Boutiques"], src:["Market estimates 2024–25"] },
+    { id:"actuary", n:"Actuary", c:"business", t:"Price risk with math.", d:"Uses statistics and financial theory to assess and price risk.", s:[900000,1800000,4000000], y:5, diff:9, sr:45, dem:"Medium", wlb:6, str:6, ai:"Medium", out:"Insurance and pensions still need human judgment on risk.", pros:["High pay for low drama","Clear exam-based progression","Global demand","Intellectually rigorous"], cons:["Extremely demanding exams","Slow qualification path","Niche field in Pakistan","Fewer employers locally"], sk:["Statistics","Financial Math","Excel","Risk Analysis"], emp:["Insurance Companies","Banks","Consulting Firms","Government"], src:["Market estimates 2024–25"] },
+
+    { id:"graphic-designer", n:"Graphic Designer", c:"creative", t:"Turn ideas into visuals.", d:"Creates visual concepts like logos and branding to communicate ideas.", s:[360000,840000,1800000], y:3, diff:4, sr:50, dem:"High", wlb:6, str:5, ai:"High", out:"AI executes fast, so designers must pivot to strategy and branding.", pros:["Creative satisfaction","Freelance freedom","Low entry barrier","Global client base"], cons:["Competitive market (Fiverr)","Client education burden","AI disruption on execution","Income volatility"], sk:["Figma","Illustrator","Typography","Branding"], emp:["Ogilvy","BBDO","Agencies","Freelance"], src:["Indeed PK graphic designer Rs 21k–70k/mo","Payscale graphic designer median Rs 358k/yr"] },
+    { id:"architect", n:"Architect", c:"creative", t:"Design spaces that inspire.", d:"Plans and designs buildings, blending art and engineering.", s:[600000,1200000,2600000], y:5, diff:8, sr:50, dem:"Medium", wlb:4, str:7, ai:"Medium", out:"Sustainable design and urban planning keep architects in demand.", pros:["Blend of art and science","Tangible legacy (buildings)","Diverse work","Global mobility"], cons:["Long hours and low initial pay","High stress during deadlines","Tough licensing exams","Client budget constraints"], sk:["AutoCAD","Revit","Spatial Design","Creativity"], emp:["Nayyar Ali Dada","AECOM","Gensler","Private Studios"], src:["Indeed PK architect Rs 70k–100k/mo; junior Rs 35k–50k/mo","WageIndicator start Rs 70k–155k/mo"] },
+    { id:"animator", n:"3D Animator/VFX", c:"creative", t:"Bring imagination to life.", d:"Creates 3D models, animations, and visual effects for games and film.", s:[540000,1100000,2400000], y:3, diff:7, sr:55, dem:"High", wlb:5, str:6, ai:"Medium", out:"High demand in gaming and global film industries.", pros:["High global demand (remote)","Working on cool projects (movies/games)","Freelance rates can be very high","Technically and creatively rewarding"], cons:["Rendering takes a long time","Crunch time before releases","Highly competitive","Requires expensive hardware"], sk:["Blender","Maya","VFX","3D Modeling"], emp:["Game Studios","Freelance (Hollywood)","Ad Agencies","Animation Houses"], src:["Market estimates 2024–25"] },
+    { id:"fashion-designer", n:"Fashion Designer", c:"creative", t:"Define culture through clothing.", d:"Designs clothing, accessories, and footwear collections.", s:[420000,900000,1800000], y:4, diff:6, sr:40, dem:"Medium", wlb:5, str:6, ai:"Low", out:"Fast fashion dominates, but bespoke and luxury survive.", pros:["Highly glamorous","Creative expression","Potential for massive brand building","Exposure to media"], cons:["Very difficult to break into","Highly subjective taste","Thin profit margins","Seasonal stress"], sk:["Sketching","Textiles","Pattern Making","Marketing"], emp:["Khaadi","Gul Ahmed","Sapphire","Own Brand"], src:["PFDC 2024"] },
+    { id:"photographer", n:"Photographer/Videographer", c:"creative", t:"Capture the world frame by frame.", d:"Uses cameras to capture images for events, media, or art.", s:[420000,840000,1700000], y:2, diff:4, sr:50, dem:"High", wlb:6, str:5, ai:"High", out:"AI generates images, but real events still need real photographers.", pros:["Freelance freedom","Meeting new people","Creative control","Low startup cost (if basic)"], cons:["Inconsistent income","Heavy equipment lifting","AI generating stock photos","Client negotiation"], sk:["Composition","Lighting","Editing (Lightroom)","Client Management"], emp:["Wedding Studios","Media Houses","Freelance"], src:["Market estimates 2024–25"] },
+    { id:"content-creator", n:"Content Creator", c:"creative", t:"Build an audience, build a business.", d:"Creates video, written, or audio content across platforms to grow an audience.", s:[0,900000,5000000], y:0, diff:6, sr:25, dem:"High", wlb:5, str:6, ai:"Medium", out:"AI tools make content cheaper, but personalities win.", pros:["Unlimited creative freedom","Location-independent income","Direct relationship with audience","Sponsorship potential"], cons:["Income highly volatile","Algorithm dependence","Public scrutiny and burnout","No formal safety net"], sk:["Storytelling","Video Editing","Marketing","Consistency"], emp:["YouTube","Instagram","TikTok","Freelance"], src:["Market estimates 2024–25"] },
+
+    { id:"civil-engineer", n:"Civil Engineer", c:"engineering", t:"Build the world.", d:"Designs and builds infrastructure like roads, bridges, and dams.", s:[360000,900000,2200000], y:4, diff:7, sr:60, dem:"High", wlb:5, str:6, ai:"Low", out:"Infrastructure demand grows with population and climate adaptation.", pros:["Tangible impact (buildings/roads)","High demand (CPEC, housing)","Global opportunities","Government stability"], cons:["Site work conditions (heat/dust)","Project-based stress","Slower early career growth","Bureaucracy in public sector"], sk:["AutoCAD","Structural Analysis","Project Mgmt","Surveying"], emp:["Descon","NLC","FWO","AECOM"], src:["Payscale graduate civil engineer median Rs 46k/yr","KP govt trainee stipend Rs 25k–45k/mo"] },
+    { id:"mechanical-engineer", n:"Mechanical Engineer", c:"engineering", t:"Design machines that move the world.", d:"Designs, manufactures, and tests mechanical devices and engines.", s:[480000,1000000,2300000], y:4, diff:7, sr:60, dem:"Medium", wlb:5, str:6, ai:"Medium", out:"Role shifting from manufacturing to automation and robotics.", pros:["Versatile skill set (works everywhere)","Tangible products","Strong foundation for management","Global demand in automotive"], cons:["Manufacturing jobs moving abroad","Can be dangerous (heavy machinery)","Slow career progression","Low early salaries"], sk:["SolidWorks","Thermodynamics","CAD","Problem-solving"], emp:["Toyota","Honda","Packages Ltd","Heavy Industries"], src:["Rozee.pk mechanical engineer Rs 35k–60k/mo","Payscale entry-level Rs 420k/yr"] },
+    { id:"electrical-engineer", n:"Electrical Engineer", c:"engineering", t:"Power the modern world.", d:"Designs electrical systems, circuits, and power networks.", s:[540000,1100000,2400000], y:4, diff:8, sr:60, dem:"High", wlb:6, str:5, ai:"Low", out:"High demand in renewable energy and power distribution.", pros:["Critical for every industry","High demand in power sector","Pays better than mechanical","Remote work possible (circuit design)"], cons:["High risk of shock/electrocution","Requires strong math","Complex regulations","Can be highly specialized"], sk:["Circuit Design","MATLAB","Power Systems","Electronics"], emp:["WAPDA","K-Electric","Siemens","Telecom Companies"], src:["Market estimates 2024–25"] },
+    { id:"chemical-engineer", n:"Chemical Engineer", c:"engineering", t:"Transform raw materials.", d:"Applies chemistry to industrial processes to create products.", s:[720000,1300000,2800000], y:4, diff:8, sr:55, dem:"Medium", wlb:5, str:7, ai:"Low", out:"Strong demand in oil & gas and pharmaceuticals.", pros:["Highest paying engineering field early on","Work in oil & gas (high pay)","Critical to pharma and food","Intellectually challenging"], cons:["Working with hazardous materials","Plant locations are remote","High stress regarding safety","Limited jobs in some regions"], sk:["Process Design","Chemistry","Thermodynamics","Safety Protocols"], emp:["PSO","Engro","Fauji Fertilizer","Pharma Companies"], src:["Market estimates 2024–25"] },
+    { id:"aerospace-engineer", n:"Aerospace Engineer", c:"engineering", t:"Defy gravity.", d:"Designs aircraft, spacecraft, and missiles.", s:[840000,1600000,3500000], y:4, diff:9, sr:40, dem:"Low", wlb:6, str:7, ai:"Low", out:"Highly specialized; dominated by defense and space agencies.", pros:["Working on cutting-edge technology","Extremely prestigious","High salaries in defense","Passion-driven work"], cons:["Very limited jobs in Pakistan","Requires top-tier grades","Security clearance required","Work can be highly classified/boring"], sk:["Aerodynamics","CAD","Physics","Propulsion"], emp:["SUPARCO","PAF","Aviation Companies","Boeing (Abroad)"], src:["SUPARCO 2024"] },
+
+    { id:"corporate-lawyer", n:"Corporate Lawyer", c:"law", t:"Navigate the complex world of business law.", d:"Advises corporations on mergers, acquisitions, and compliance.", s:[840000,1800000,4200000], y:5, diff:8, sr:50, dem:"High", wlb:3, str:8, ai:"Low", out:"High demand in M&A and corporate compliance.", pros:["High earning potential","Intellectual challenge","Stable corporate environment","Clear progression path"], cons:["Extremely long hours","High stress and pressure","Requires meticulous attention to detail","Corporate politics"], sk:["Contract Law","Due Diligence","Negotiation","English"], emp:["Kabraji & Talibuddin","Orr Dignam","Corporate Legal Depts"], src:["Indeed PK corporate lawyer Rs 60k–80k/mo entry","Payscale early-career Rs 558k–1M/yr"] },
+    { id:"criminal-lawyer", n:"Criminal Lawyer", c:"law", t:"Defend justice in the courtroom.", d:"Represents clients accused of crimes in legal proceedings.", s:[600000,1200000,3000000], y:5, diff:8, sr:40, dem:"Medium", wlb:4, str:9, ai:"Low", out:"Always in demand, but emotionally tolling.", pros:["Courtroom drama","Fighting for rights","Media attention","Can be very lucrative (if famous)"], cons:["High emotional toll","Dealing with dangerous people","Inconsistent income","Long court delays"], sk:["Argumentation","Legal Research","Public Speaking","Criminal Law"], emp:["Private Practice","Legal Aid","District Courts","High Courts"], src:["Bar Council estimates 2024"] },
+    { id:"legal-consultant", n:"Legal Consultant", c:"law", t:"Advise without litigation.", d:"Provides legal advice to companies and individuals out of court.", s:[720000,1300000,2600000], y:5, diff:6, sr:60, dem:"Medium", wlb:6, str:5, ai:"Medium", out:"Growing field as companies outsource compliance.", pros:["Better work-life balance","Lower stress than litigation","Intellectual work","Flexible hours"], cons:["Less courtroom excitement","Requires strong networking","Income tied to client retention","Can be lonely work"], sk:["Research","Contract Drafting","Negotiation","Compliance"], emp:["Consulting Firms","NGOs","Corporate Firms"], src:["Market estimates 2024–25"] },
+    { id:"judge", n:"Judge", c:"law", t:"The ultimate arbiter of justice.", d:"Oversees legal proceedings and makes rulings based on law.", s:[1200000,2200000,4500000], y:10, diff:9, sr:20, dem:"Low", wlb:7, str:6, ai:"Low", out:"Highly secure, but extremely difficult to attain.", pros:["High prestige and respect","Job security for life","Excellent perks","Intellectual authority"], cons:["Requires years of practice first","Very limited positions","Political appointments","Heavy burden of decisions"], sk:["Deep Legal Knowledge","Impartiality","Judgment","Ethics"], emp:["Government (Judiciary)"], src:["Judicial Service of Pakistan 2024"] },
+    { id:"public-prosecutor", n:"Public Prosecutor", c:"law", t:"Represent the state in court.", d:"Represents the government in criminal cases against the accused.", s:[600000,1100000,2000000], y:5, diff:7, sr:50, dem:"Medium", wlb:6, str:7, ai:"Low", out:"Stable government job, high workload.", pros:["Stable government salary","Pension and benefits","Serving the public","Courtroom experience"], cons:["Overworked and underpaid","Bureaucratic hierarchy","Pressure from politicians/police","Limited private practice upside"], sk:["Criminal Law","Evidence","Public Speaking","Ethics"], emp:["Government","State Counsel","Anti-Corruption Depts"], src:["Govt pay scales 2024"] },
+
+    { id:"research-scientist", n:"Research Scientist", c:"science", t:"Discover the unknown.", d:"Conducts experiments to advance scientific understanding.", s:[480000,1000000,2200000], y:8, diff:9, sr:40, dem:"Medium", wlb:6, str:6, ai:"Low", out:"Climate change and medicine require continuous research.", pros:["Intellectual freedom","Pushing human knowledge","Travel and conferences","Low stress environment"], cons:["Very long education (PhD)","Uncertain funding","Low pay compared to industry","Slow feedback loops"], sk:["Critical Thinking","Data Analysis","Grant Writing","Patience"], emp:["HEC","NUST","Pharma Companies","NASA"], src:["Payscale research scientist median Rs 432k/yr","Glassdoor range Rs 49k–199k/mo"] },
+    { id:"biotechnologist", n:"Biotechnologist", c:"science", t:"Engineer biology for good.", d:"Uses living systems to create medicines, food, and fuels.", s:[540000,1100000,2200000], y:4, diff:8, sr:50, dem:"High", wlb:6, str:5, ai:"Low", out:"High growth in agriculture and pharma.", pros:["Cutting-edge field","High impact on health/food","Global demand","Startup opportunities"], cons:["Lab work can be repetitive","High cost of research","Requires strong academic background","Limited facilities in Pakistan"], sk:["Genetics","Lab Techniques","Data Analysis","Biology"], emp:["Pharma Companies","Agri Firms","Research Labs"], src:["Market estimates 2024–25"] },
+    { id:"environmental-scientist", n:"Environmental Scientist", c:"science", t:"Protect the planet.", d:"Studies environmental issues and develops solutions for sustainability.", s:[480000,900000,1800000], y:4, diff:6, sr:55, dem:"High", wlb:7, str:5, ai:"Low", out:"Critical demand due to climate change policies.", pros:["Meaningful impact on the planet","Outdoor fieldwork","Growing demand globally","Government and NGO roles"], cons:["Funding dependent on grants","Can be politically sensitive","Slow to see impact","Requires interdisciplinary knowledge"], sk:["Climate Science","Data Analysis","GIS","Sustainability"], emp:["IUCN","WWF","Government Depts","Consulting Firms"], src:["UNEP 2024"] },
+    { id:"chemist", n:"Chemist", c:"science", t:"Master the elements.", d:"Studies the composition and properties of matter.", s:[480000,900000,1800000], y:4, diff:7, sr:60, dem:"Medium", wlb:7, str:5, ai:"Low", out:"Steady demand in quality control and pharma.", pros:["Core science field","Stable employment","Clear application in industry","Good work-life balance"], cons:["Exposure to chemicals","Repetitive lab work","Lower ceiling than engineering","Requires PhD for top research"], sk:["Organic Chemistry","Lab Safety","Analysis","Research"], emp:["Pharma","Food & Beverage","Petrochemicals"], src:["Market estimates 2024–25"] },
+    { id:"physicist", n:"Physicist", c:"science", t:"Understand the laws of the universe.", d:"Studies matter, energy, and the fundamental forces of nature.", s:[720000,1300000,2800000], y:6, diff:10, sr:40, dem:"Low", wlb:7, str:6, ai:"Low", out:"Niche roles in research and academia.", pros:["Deepest understanding of reality","High intellectual satisfaction","Teaches problem-solving","Global academia"], cons:["Very few jobs in Pakistan","Requires a PhD for career","Highly abstract work","Low industry pay"], sk:["Quantum Mechanics","Mathematics","Data Analysis","Critical Thinking"], emp:["Universities","SUPARCO","Research Centers"], src:["WageIndicator physicist start Rs 70k–155k/mo"] },
+
+    { id:"chef", n:"Chef", c:"hospitality", t:"Create edible art.", d:"Prepares food and manages kitchens in restaurants and hotels.", s:[600000,1100000,2200000], y:2, diff:5, sr:55, dem:"High", wlb:3, str:8, ai:"Low", out:"Demand for unique dining experiences remains strong.", pros:["Creative satisfaction","Global demand","Entrepreneurial path","Fast progression if talented"], cons:["Brutal hours (12-14 shifts)","Physical toll","Lower early pay","High-stress environment"], sk:["Knife Skills","Menu Planning","Food Safety","Speed"], emp:["Pearl Continental","Serena Hotels","Marriott","Michelin Restaurants"], src:["Rozee.pk chef Rs 50k–60k/mo entry","WageIndicator chef start Rs 90k–335k/mo"] },
+    { id:"hotel-manager", n:"Hotel Manager", c:"hospitality", t:"Run the house perfectly.", d:"Oversees daily hotel operations, staff, and guest satisfaction.", s:[660000,1200000,2400000], y:4, diff:7, sr:50, dem:"High", wlb:4, str:8, ai:"Medium", out:"Tourism growth in Pakistan creates demand for managers.", pros:["Working with diverse people","Perks and travel","Clear corporate ladder","Exciting environment"], cons:["Dealing with difficult guests","Long hours (on call)","High staff turnover","Requires constant presence"], sk:["Operations","Customer Service","Leadership","Finance"], emp:["PC Hotels","Serena","Marriott","Local Resorts"], src:["Indeed PK hospitality manager avg Rs 55k–73k/mo"] },
+    { id:"event-planner", n:"Event Planner", c:"hospitality", t:"Turn moments into memories.", d:"Organizes and manages events, from weddings to corporate galas.", s:[480000,900000,1800000], y:3, diff:5, sr:50, dem:"High", wlb:4, str:7, ai:"Low", out:"Growing demand for weddings and corporate events.", pros:["Creative and social work","High freelance potential","Exciting environments","Can start own business"], cons:["High stress during events","Irregular hours","Difficult clients","Logistical nightmares"], sk:["Project Management","Negotiation","Creativity","Networking"], emp:["Event Agencies","Wedding Planners","Hotels"], src:["Market estimates 2024–25"] },
+    { id:"travel-agent", n:"Travel & Tourism Manager", c:"hospitality", t:"Sell the world.", d:"Manages travel arrangements and tourism operations.", s:[420000,840000,1700000], y:3, diff:4, sr:55, dem:"Medium", wlb:6, str:5, ai:"High", out:"Niche luxury travel survives; general agents are automated.", pros:["Opportunities for travel","Low stress environment","Social work","Good for entrepreneurship"], cons:["AI heavily disrupting the industry","Online booking platforms","Seasonal income","Low margins"], sk:["Geography","Customer Service","Sales","Logistics"], emp:["Travel Agencies","Tourism Depts","Airlines"], src:["WTTC 2024"] },
+    { id:"airline-pilot", n:"Airline Pilot", c:"hospitality", t:"Command the skies.", d:"Operates commercial aircraft to transport passengers and cargo.", s:[1800000,3200000,6500000], y:4, diff:9, sr:45, dem:"High", wlb:4, str:8, ai:"Low", out:"Pilot shortage globally, but training is extremely expensive.", pros:["High salary and prestige","Travel the world","Fascinating technology","Global mobility"], cons:["Extremely expensive training ($50k+)","High stress responsibility","Jet lag and irregular sleep","Constant medical checks"], sk:["Flying","Navigation","Meteorology","Quick Decision Making"], emp:["PIA","Emirates","Qatar Airways","Airblue"], src:["IATA 2024"] }
+  ];
+
+  var state = {
+    category: null, search: "", sort: "default", view: "home",
+    currentCareer: null, compareA: null, compareB: null,
+    listSearch: "", listSort: "name", listSortDir: 1,
+    globalCareer: null,
+    isGenerating: false, customCareers: [], apiKey: ""
+  };
+
+  function allCareers() { return CAREERS.concat(state.customCareers); }
+  function findModel(id) { return CATEGORIES[id] || { name: "Emerging", color: "#A78BFA", icon: "✨" }; }
+  function getCareer(id) { var p = allCareers(); for (var i = 0; i < p.length; i++) if (p[i].id === id) return p[i]; return null; }
+  function demScore(dem) { return { 'Exploding': 10, 'Very High': 9, 'High': 7.5, 'Medium': 6, 'Low': 4, 'N/A': 5 }[dem] || 6; }
+  function radarScores(c) {
+    return [
+      { label: 'Salary', val: Math.min(10, Math.max(1, c.s[0] / 150000)) },
+      { label: 'Demand', val: demScore(c.dem) },
+      { label: 'Work-Life', val: c.wlb },
+      { label: 'Growth', val: c.ai === 'Low' ? 8 : c.ai === 'Medium' ? 6.5 : 4.5 },
+      { label: 'Security', val: Math.min(10, 3 + (c.sr / 100) * 7) },
+      { label: 'Fulfillment', val: Math.min(10, 4 + c.pros.length * 0.9) }
+    ];
+  }
+  function demandTrend(c) {
+    var base = demScore(c.dem);
+    var growth = { 'Exploding': 1.5, 'Very High': 1.0, 'High': 0.7, 'Medium': 0.3, 'Low': 0.1, 'N/A': 0.2 }[c.dem] || 0.3;
+    var aiAdj = c.ai === 'Low' ? 0.5 : c.ai === 'Medium' ? 0 : -0.7;
+    return [base, Math.min(10, Math.max(1, base + growth * 0.5 + aiAdj * 0.3)), Math.min(10, Math.max(1, base + growth + aiAdj))];
+  }
+  function growthRate(c) { return { 'Exploding': 25, 'Very High': 18, 'High': 12, 'Medium': 6, 'Low': 2, 'N/A': 5 }[c.dem] || 6; }
+  function industriesFor(c) { return INDUSTRIES[c.c] || INDUSTRIES.science; }
+  function payFactor(c) {
+    var avg = CATEGORY_AVG_10YR[c.c] || 1100000;
+    return Math.max(0.55, Math.min(1.9, c.s[1] / avg));
+  }
+  function similarCareers(c) {
+    var pool = allCareers().filter(function (x) { return x.id !== c.id && x.c === c.c; });
+    if (pool.length < 3) pool = pool.concat(allCareers().filter(function (x) { return x.id !== c.id && x.c !== c.c && Math.abs(x.diff - c.diff) <= 2; }));
+    return pool.slice(0, 3);
+  }
+
+  /* ===== CHART RENDERERS ===== */
+  function radarChart(scores, color) {
+    var cx = 170, cy = 170, maxR = 118, n = scores.length;
+    var svg = '<svg viewBox="0 0 340 340" class="ce-chart-svg">';
+    for (var r = 1; r <= 4; r++) {
+      var rr = (maxR / 4) * r, pts = [];
+      for (var i = 0; i < n; i++) { var a = -Math.PI/2 + (i*2*Math.PI/n); pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)); }
+      svg += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
+    }
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI/2 + (i*2*Math.PI/n);
+      var x = cx + maxR*Math.cos(a), y = cy + maxR*Math.sin(a);
+      svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
+      var lx = cx + (maxR+22)*Math.cos(a), ly = cy + (maxR+22)*Math.sin(a);
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" class="ce-radar-label" text-anchor="middle" dominant-baseline="middle">' + esc(scores[i].label) + '</text>';
+    }
+    var dp = [];
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI/2 + (i*2*Math.PI/n);
+      var v = Math.min(10, Math.max(0, scores[i].val)) / 10;
+      dp.push((cx + maxR*v*Math.cos(a)).toFixed(1) + ',' + (cy + maxR*v*Math.sin(a)).toFixed(1));
+    }
+    svg += '<polygon points="' + dp.join(' ') + '" fill="' + hexA(color, 0.25) + '" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" class="ce-radar-poly"/>';
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI/2 + (i*2*Math.PI/n);
+      var v = Math.min(10, Math.max(0, scores[i].val)) / 10;
+      svg += '<circle cx="' + (cx+maxR*v*Math.cos(a)).toFixed(1) + '" cy="' + (cy+maxR*v*Math.sin(a)).toFixed(1) + '" r="3.5" fill="' + color + '"/>';
+    }
+    return svg + '</svg>';
+  }
+  function radarOverlay(scoresA, colorA, scoresB, colorB) {
+    var cx = 170, cy = 170, maxR = 118, n = 6;
+    var svg = '<svg viewBox="0 0 340 340" class="ce-chart-svg">';
+    for (var r = 1; r <= 4; r++) {
+      var rr = (maxR/4)*r, pts = [];
+      for (var i = 0; i < n; i++) { var a = -Math.PI/2 + (i*2*Math.PI/n); pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)); }
+      svg += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>';
+    }
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI/2 + (i*2*Math.PI/n);
+      var lx = cx + (maxR+22)*Math.cos(a), ly = cy + (maxR+22)*Math.sin(a);
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" class="ce-radar-label" text-anchor="middle" dominant-baseline="middle">' + esc(scoresA[i].label) + '</text>';
+    }
+    [[scoresA, colorA], [scoresB, colorB]].forEach(function (pair) {
+      var dp = [];
+      for (var i = 0; i < n; i++) { var a = -Math.PI/2 + (i*2*Math.PI/n); var v = Math.min(10, Math.max(0, pair[0][i].val))/10; dp.push((cx+maxR*v*Math.cos(a)).toFixed(1)+','+(cy+maxR*v*Math.sin(a)).toFixed(1)); }
+      svg += '<polygon points="' + dp.join(' ') + '" fill="' + hexA(pair[1], 0.15) + '" stroke="' + pair[1] + '" stroke-width="2" stroke-linejoin="round"/>';
+    });
+    return svg + '</svg>';
+  }
+  function salaryChart(c, color) {
+    var data = [
+      { label: "Entry", val: c.s[0] },
+      { label: "5 Yrs", val: Math.round(c.s[0] * 1.8) },
+      { label: "10 Yrs", val: c.s[1] },
+      { label: "Top 10%", val: c.s[2] }
+    ];
+    var max = Math.max.apply(null, data.map(function (d) { return d.val; })) || 1;
+    return '<div class="ce-salary-chart" style="--cat-color:' + color + '">' +
+      data.map(function (d, i) {
+        return '<div class="ce-bar-wrap"><div class="ce-bar-val">' + fmt(d.val) + '</div><div class="ce-bar" style="height:' + Math.max(4, (d.val / max) * 100) + '%;animation-delay:' + (i * 0.1) + 's"></div><div class="ce-bar-label">' + d.label + '</div></div>';
+      }).join('') + '</div>';
+  }
+  function demandChart(c, color) {
+    var vals = demandTrend(c), labels = ['2024', '2027', '2030'];
+    var w = 400, h = 200, pad = 34, maxV = 10, minV = 0, n = vals.length;
+    var pts = vals.map(function (v, i) { return { x: pad + (w - pad*2) * (i/(n-1)), y: h - pad - (h - pad*2) * ((v - minV)/(maxV - minV)) }; });
+    var pathD = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+    for (var i = 1; i < n; i++) pathD += ' L ' + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1);
+    var areaD = pathD + ' L ' + pts[n-1].x.toFixed(1) + ' ' + (h - pad) + ' L ' + pts[0].x.toFixed(1) + ' ' + (h - pad) + ' Z';
+    var svg = '<svg viewBox="0 0 400 200" class="ce-chart-svg">';
+    for (var g = 0; g <= 4; g++) {
+      var gy = pad + (h - pad*2) * (g/4);
+      svg += '<line x1="' + pad + '" y1="' + gy.toFixed(1) + '" x2="' + (w-pad) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(255,255,255,.05)" stroke-width="1"/>';
+    }
+    var gid = 'ceDemandGrad-' + c.id;
+    svg += '<defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity="0.35"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>';
+    svg += '<path d="' + areaD + '" fill="url(#' + gid + ')"/>';
+    svg += '<path d="' + pathD + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function (p, i) {
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="5" fill="' + color + '" stroke="#0A0A0F" stroke-width="2"/>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 12).toFixed(1) + '" text-anchor="middle" class="ce-value-label">' + vals[i].toFixed(1) + '</text>';
+      svg += '<text x="' + p.x.toFixed(1) + '" y="' + (h - pad + 18) + '" text-anchor="middle" class="ce-axis-label">' + labels[i] + '</text>';
+    });
+    return svg + '</svg>';
+  }
+  function aiGauge(risk) {
+    var pct = { 'Low': 20, 'Medium': 50, 'High': 80 }[risk] || 50;
+    var cx = 130, cy = 130, r = 90;
+    var endAngle = Math.PI + (pct/100) * Math.PI;
+    var endX = cx + r * Math.cos(endAngle), endY = cy + r * Math.sin(endAngle);
+    var largeArc = pct > 50 ? 1 : 0;
+    var rc = risk === 'Low' ? '#4ADE80' : risk === 'Medium' ? '#FCD34D' : '#FB7185';
+    var svg = '<svg viewBox="0 0 260 180" class="ce-gauge-svg">';
+    svg += '<path d="M ' + (cx-r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 0 1 ' + (cx+r) + ' ' + cy + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" stroke-linecap="round"/>';
+    if (pct > 0) svg += '<path d="M ' + (cx-r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + endX.toFixed(1) + ' ' + endY.toFixed(1) + '" fill="none" stroke="' + rc + '" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 10px ' + rc + ')"/>';
+    svg += '<circle cx="' + endX.toFixed(1) + '" cy="' + endY.toFixed(1) + '" r="8" fill="#fff" stroke="' + rc + '" stroke-width="3"/>';
+    svg += '<text x="' + cx + '" y="' + (cy-20) + '" text-anchor="middle" fill="' + rc + '" font-size="28" font-weight="800" font-family="JetBrains Mono, monospace">' + pct + '%</text>';
+    svg += '<text x="' + cx + '" y="' + (cy+4) + '" text-anchor="middle" fill="#6B6B80" font-size="10" font-weight="700" letter-spacing="1">AUTOMATION RISK</text>';
+    return svg + '</svg>';
+  }
+  function donutChart(industries, color) {
+    var size = 180, cx = 90, cy = 90, r = 66, sw = 22;
+    var circum = 2 * Math.PI * r, total = industries.reduce(function (s, d) { return s + d.pct; }, 0), cum = 0;
+    var svg = '<svg viewBox="0 0 180 180" class="ce-donut-svg">';
+    var opacities = [1, 0.8, 0.6, 0.42, 0.28];
+    industries.forEach(function (d, i) {
+      var segLen = (d.pct/total) * circum;
+      var rot = (cum/total) * 360 - 90;
+      svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + hexA(color, opacities[i] || 0.2) + '" stroke-width="' + sw + '" stroke-dasharray="' + segLen.toFixed(1) + ' ' + (circum - segLen).toFixed(1) + '" transform="rotate(' + rot.toFixed(1) + ' ' + cx + ' ' + cy + ')" stroke-linecap="butt"/>';
+      cum += d.pct;
+    });
+    svg += '<text x="' + cx + '" y="' + (cy-2) + '" text-anchor="middle" fill="#F4F4F8" font-size="22" font-weight="800" font-family="JetBrains Mono, monospace">' + industries.length + '</text>';
+    svg += '<text x="' + cx + '" y="' + (cy+16) + '" text-anchor="middle" fill="#6B6B80" font-size="9" font-weight="700" letter-spacing="1">SECTORS</text>';
+    svg += '</svg>';
+    var legend = '<div class="ce-donut-legend">' + industries.map(function (d, i) {
+      return '<div class="ce-donut-row"><i style="background:' + hexA(color, opacities[i] || 0.2) + '"></i><span>' + esc(d.name) + '</span><strong>' + d.pct + '%</strong></div>';
+    }).join('') + '</div>';
+    return '<div class="ce-donut-wrap">' + svg + legend + '</div>';
+  }
+  function roadmapChart(c, color) {
+    var steps = [];
+    steps.push({ icon: '🎓', title: 'Matric', desc: '10th grade', dur: '10 yrs' });
+    steps.push({ icon: '📚', title: 'FSc / A-Levels', desc: 'Pre-university', dur: '2 yrs' });
+    if (c.y === 0) {
+      steps.push({ icon: '🚀', title: 'Launch', desc: 'Start directly', dur: 'Now' });
+    } else if (c.y <= 2) {
+      steps.push({ icon: '🎯', title: 'Certification', desc: 'Practical training', dur: c.y + ' yr' });
+      steps.push({ icon: '💼', title: 'Entry Level', desc: 'First job', dur: '' });
+    } else if (c.y <= 4) {
+      steps.push({ icon: '🎓', title: "Bachelor's", desc: 'Undergraduate', dur: c.y + ' yrs' });
+      steps.push({ icon: '💼', title: 'Entry Level', desc: 'Fresh graduate', dur: '' });
+    } else if (c.y <= 5) {
+      steps.push({ icon: '🎓', title: "Bachelor's", desc: 'Undergraduate', dur: '4 yrs' });
+      steps.push({ icon: '📜', title: 'Qualification', desc: 'Training / licensing', dur: (c.y-4) + ' yr' });
+      steps.push({ icon: '💼', title: 'Entry Level', desc: 'Fresh graduate', dur: '' });
+    } else {
+      steps.push({ icon: '🎓', title: "Bachelor's", desc: 'Undergraduate', dur: '4 yrs' });
+      steps.push({ icon: '🔬', title: "Master's / Prof.", desc: 'Advanced study', dur: (c.y-4) + ' yrs' });
+      steps.push({ icon: '💼', title: 'Entry Level', desc: 'Licensed professional', dur: '' });
+    }
+    return '<div class="ce-roadmap">' + steps.map(function (s) {
+      return '<div class="ce-roadmap-step"><div class="ce-roadmap-line"></div><div class="ce-roadmap-dot">' + s.icon + '</div><div class="ce-roadmap-title">' + esc(s.title) + '</div><div class="ce-roadmap-desc">' + esc(s.desc) + '</div>' + (s.dur ? '<div class="ce-roadmap-dur">' + esc(s.dur) + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  var el = {
+    search: $('#ce-search'),
+    suggestions: $('#ce-suggestions'),
+    catsBar: $('#ce-cats-bar'),
+    main: $('#ce-main'),
+    error: $('#ce-error'),
+    setup: $('.ce-setup'),
+    hero: $('.ce-hero'),
+    features: $('.ce-features')
+  };
+
+  function showHero(show) {
+    el.hero.style.display = show ? '' : 'none';
+    el.setup.style.display = show ? '' : 'none';
+    el.features.style.display = show ? '' : 'none';
+  }
+  function setActiveNav(id) {
+    ['ce-nav-explore','ce-nav-list','ce-nav-global','ce-nav-compare'].forEach(function (x) {
+      var n = document.getElementById(x); if (n) n.classList.remove('ce-nav-active');
+    });
+    var active = document.getElementById(id); if (active) active.classList.add('ce-nav-active');
+  }
+
+  function renderCategories() {
+    var list = allCareers(), counts = {};
+    list.forEach(function (c) { counts[c.c] = (counts[c.c] || 0) + 1; });
+    var html = '<button type="button" class="ce-chip' + (!state.category ? ' ce-active' : '') + '" onclick="setCat(null)">All <span style="opacity:.6;margin-left:4px;">' + list.length + '</span></button>';
+    Object.keys(CATEGORIES).forEach(function (id) {
+      var cat = CATEGORIES[id], active = state.category === id;
+      html += '<button type="button" class="ce-chip' + (active ? ' ce-active' : '') + '" style="--cat-color:' + cat.color + ';--cat-bg:' + hexA(cat.color, 0.15) + '" onclick="setCat(\'' + id + '\')">' + cat.icon + ' ' + esc(cat.name) + ' <span style="opacity:.6;margin-left:4px;">' + (counts[id] || 0) + '</span></button>';
+    });
+    el.catsBar.innerHTML = html;
+  }
+
+  function renderSuggestions() {
+    var sugg = ["Software Engineer", "Doctor", "Data Scientist", "Corporate Lawyer", "UX Designer", "Airline Pilot"];
+    el.suggestions.innerHTML = sugg.map(function (s) {
+      return '<button type="button" class="ce-chip" data-topic="' + esc(s) + '">' + esc(s) + '</button>';
+    }).join('');
+    var btns = el.suggestions.querySelectorAll('.ce-chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () {
+        el.search.value = this.dataset.topic;
+        state.search = this.dataset.topic;
+        if (state.view !== 'home') { renderHome(); el.search.value = state.search; }
+        else renderGrid();
+      });
+    }
+  }
+
+  function applySort(list) {
+    var s = state.sort;
+    if (s === 'salary') return list.slice().sort(function (a, b) { return b.s[0] - a.s[0]; });
+    if (s === 'demand') return list.slice().sort(function (a, b) { return demScore(b.dem) - demScore(a.dem); });
+    if (s === 'difficulty') return list.slice().sort(function (a, b) { return b.diff - a.diff; });
+    if (s === 'success') return list.slice().sort(function (a, b) { return b.sr - a.sr; });
+    if (s === 'name') return list.slice().sort(function (a, b) { return a.n.localeCompare(b.n); });
+    return list;
+  }
+
+  function renderGrid() {
+    var list = allCareers();
+    if (state.category) list = list.filter(function (c) { return c.c === state.category; });
+    if (state.search.trim()) {
+      var q = state.search.toLowerCase().trim();
+      list = list.filter(function (c) {
+        return c.n.toLowerCase().indexOf(q) >= 0 || c.d.toLowerCase().indexOf(q) >= 0 || c.t.toLowerCase().indexOf(q) >= 0 ||
+               (c.sk && c.sk.some(function (s) { return s.toLowerCase().indexOf(q) >= 0; }));
+      });
+    }
+    list = applySort(list);
+    var html = '';
+    if (list.length === 0) {
+      if (state.isGenerating) {
+        html = '<div class="ce-ai-card"><div class="ce-ai-icon">🧠</div><h2>Synthesizing career profile…</h2><p>Researching entry-level salary data for “' + esc(state.search.trim()) + '”.</p><div class="ce-loading-bars"><span></span><span></span><span></span><span></span></div></div>';
+      } else {
+        html = '<div class="ce-ai-card"><div class="ce-ai-icon">✨</div><h2>Career not in database</h2><p>We couldn\'t find “' + esc(state.search.trim()) + '” in our verified careers. The AI will generate a complete profile — with or without an API key.</p><div class="ce-ai-form"><input id="ce-api-input" type="password" placeholder="Gemini API key (optional)" value="' + esc(state.apiKey) + '"><button type="button" class="ce-btn ce-btn-primary" onclick="generateAICareer()">Generate with AI</button></div><p class="ce-ai-note">With a key: live AI research. Without: a built-in estimate is generated. Free key at <a href="https://ai.google.dev/" target="_blank" rel="noopener">ai.google.dev</a></p></div>';
+      }
+      el.main.innerHTML = html;
+      return;
+    }
+    html += '<div class="ce-grid-toolbar"><div class="ce-result-count"><strong>' + list.length + '</strong> career' + (list.length === 1 ? '' : 's') + (state.category ? ' in ' + esc(CATEGORIES[state.category].name) : '') + '</div>';
+    html += '<div class="ce-sort"><span>Sort by</span><select onchange="setSort(this.value)">' +
+      '<option value="default"' + (state.sort === 'default' ? ' selected' : '') + '>Default</option>' +
+      '<option value="salary"' + (state.sort === 'salary' ? ' selected' : '') + '>Starting salary</option>' +
+      '<option value="demand"' + (state.sort === 'demand' ? ' selected' : '') + '>Demand</option>' +
+      '<option value="difficulty"' + (state.sort === 'difficulty' ? ' selected' : '') + '>Difficulty</option>' +
+      '<option value="success"' + (state.sort === 'success' ? ' selected' : '') + '>Success rate</option>' +
+      '<option value="name"' + (state.sort === 'name' ? ' selected' : '') + '>Name (A–Z)</option>' +
+      '</select></div></div>';
+    html += '<div class="ce-grid">';
+    list.forEach(function (c) {
+      var cat = findModel(c.c), bg = hexA(cat.color, 0.15), maxSal = c.s[2] || 1;
+      var bars = [c.s[0], c.s[1], c.s[2]].map(function (v) { return Math.max(8, (v / maxSal) * 100); });
+      html += '<article class="ce-card" style="--cat-color:' + cat.color + ';--cat-bg:' + bg + '" onclick="openCareer(\'' + c.id + '\')">' +
+        '<div class="ce-card-top"><div class="ce-card-icon">' + cat.icon + '</div><span class="ce-diff-badge">' + c.diff + '/10</span></div>' +
+        '<div><div class="ce-card-title">' + esc(c.n) + '</div><div class="ce-card-desc">' + esc(c.t) + '</div></div>' +
+        '<div class="ce-card-spark">' + bars.map(function (h) { return '<span style="height:' + h + '%"></span>'; }).join('') + '</div>' +
+        '<div class="ce-card-stats">' +
+          '<div class="ce-card-stat"><span>Starting</span><strong>PKR ' + fmt(c.s[0]) + '</strong></div>' +
+          '<div class="ce-card-stat"><span>10-Year</span><strong>PKR ' + fmt(c.s[1]) + '</strong></div>' +
+          '<div class="ce-card-stat"><span>Demand</span><strong>' + esc(c.dem) + '</strong></div>' +
+          '<div class="ce-card-stat"><span>Success</span><strong>' + c.sr + '%</strong></div>' +
+        '</div></article>';
+    });
+    html += '</div>';
+    el.main.innerHTML = html;
+  }
+
+  function openCareer(id) {
+    var c = getCareer(id); if (!c) return;
+    state.view = 'dossier'; state.currentCareer = id;
+    var cat = findModel(c.c), bg = hexA(cat.color, 0.15);
+    var sources = (c.src && c.src.length) ? c.src : ["AI-estimated profile"];
+    var radar = radarScores(c), trend = demandTrend(c);
+    var trendLabel = trend[2] > trend[0] ? '▲ Growing' : (trend[2] < trend[0] ? '▼ Declining' : '→ Stable');
+    var trendColor = trend[2] > trend[0] ? '#4ADE80' : (trend[2] < trend[0] ? '#FB7185' : '#FCD34D');
+    var growPct = growthRate(c);
+
+    var html = '<div class="ce-dossier">' +
+      '<button type="button" class="ce-back" onclick="renderHome()">← Back to all careers</button>' +
+      '<div class="ce-hero-card" style="--cat-color:' + cat.color + ';--cat-bg:' + bg + '">' +
+        '<div class="ce-hero-content"><div class="ce-hero-icon">' + cat.icon + '</div><div>' +
+          '<div class="ce-hero-cat">' + esc(cat.name) + ' · Entry-level estimate</div>' +
+          '<div class="ce-hero-title">' + esc(c.n) + '</div>' +
+          '<div class="ce-hero-tag">' + esc(c.t) + '</div>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="ce-bento">' +
+        '<div class="ce-bento-box col-8">' +
+          '<div class="ce-bento-title">📊 Key metrics & compensation <span class="ce-hint">(entry-level estimates)</span></div>' +
+          '<div class="ce-metrics">' +
+            '<div class="ce-metric"><div class="ce-metric-label">Starting salary</div><div class="ce-metric-val">PKR ' + fmt(c.s[0]) + '</div></div>' +
+            '<div class="ce-metric"><div class="ce-metric-label">10-year salary</div><div class="ce-metric-val">PKR ' + fmt(c.s[1]) + '</div></div>' +
+            '<div class="ce-metric"><div class="ce-metric-label">Top earner</div><div class="ce-metric-val" style="color:' + cat.color + ';">PKR ' + fmt(c.s[2]) + '</div></div>' +
+            '<div class="ce-metric"><div class="ce-metric-label">Study duration</div><div class="ce-metric-val">' + (c.y > 0 ? c.y : 'None') + ' <small>years</small></div></div>' +
+            '<div class="ce-metric"><div class="ce-metric-label">Work-life balance</div><div class="ce-metric-val">' + c.wlb + '<small>/10</small></div></div>' +
+            '<div class="ce-metric"><div class="ce-metric-label">Stress level</div><div class="ce-metric-val">' + c.str + '<small>/10</small></div></div>' +
+          '</div>' +
+          '<div class="ce-source">Sources: ' + sources.map(esc).join(' · ') + '</div>' +
+          '<p style="font-size:11px;color:var(--text-3);margin-top:14px;line-height:1.6;">Starting salaries reflect entry-level job postings on Indeed PK, Rozee.pk and LinkedIn. The average monthly wage in Pakistan is around Rs 39,000. These are 2024–25 estimates, not guarantees.</p>' +
+        '</div>' +
+        '<div class="ce-bento-box col-4">' +
+          '<div class="ce-bento-title">🤖 Automation outlook</div>' +
+          '<div class="ce-gauge-wrap">' + aiGauge(c.ai) + '</div>' +
+          '<div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-2);line-height:1.5;">' + esc(c.out) + '</div>' +
+          '<div class="ce-source">Sources: WEF Future of Jobs 2024</div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">🎯 Career profile at a glance</div>' +
+          '<div class="ce-chart-wrap">' + radarChart(radar, cat.color) + '</div>' +
+          '<div class="ce-chart-legend"><span><i style="background:' + cat.color + '"></i>Score / 10</span></div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">📈 Income progression (PKR, annual)</div>' +
+          '<div class="ce-chart-wrap">' + salaryChart(c, cat.color) + '</div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">🔮 Demand forecast <span class="ce-hint" style="color:' + trendColor + ';opacity:1;font-weight:700;margin-left:auto;">' + trendLabel + ' · ' + growPct + '%</span></div>' +
+          '<div class="ce-chart-wrap">' + demandChart(c, cat.color) + '</div>' +
+          '<div class="ce-chart-legend"><span><i style="background:' + cat.color + '"></i>Demand index (0–10, projected)</span></div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">🏭 Where they work</div>' +
+          '<div class="ce-chart-wrap">' + donutChart(industriesFor(c), cat.color) + '</div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-12">' +
+          '<div class="ce-bento-title">⚖️ The trade-offs</div>' +
+          '<div class="ce-pc-grid">' +
+            '<div class="ce-pc-box pro"><div class="ce-pc-title pro">Advantages</div>' + c.pros.map(function (p) { return '<div class="ce-pc-item">' + esc(p) + '</div>'; }).join('') + '</div>' +
+            '<div class="ce-pc-box con"><div class="ce-pc-title con">Disadvantages</div>' + c.cons.map(function (p) { return '<div class="ce-pc-item">' + esc(p) + '</div>'; }).join('') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '"><div class="ce-bento-title">🛠️ Core skills required</div><div class="ce-tags">' + c.sk.map(function (s) { return '<span class="ce-tag">' + esc(s) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="ce-bento-box col-6" style="--cat-color:' + cat.color + '"><div class="ce-bento-title">🏢 Top employers</div><div class="ce-tags">' + c.emp.map(function (e) { return '<span class="ce-tag">' + esc(e) + '</span>'; }).join('') + '</div></div>' +
+        '<div class="ce-bento-box col-12" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">🗺️ Education & career roadmap</div>' +
+          roadmapChart(c, cat.color) +
+        '</div>' +
+        '<div class="ce-bento-box col-12" style="--cat-color:' + cat.color + '">' +
+          '<div class="ce-bento-title">🧭 Related careers to explore</div>' +
+          '<div class="ce-grid" style="padding-bottom:0;">' +
+            similarCareers(c).map(function (rc) {
+              var rcat = findModel(rc.c), rbg = hexA(rcat.color, 0.15);
+              return '<article class="ce-card" style="--cat-color:' + rcat.color + ';--cat-bg:' + rbg + '" onclick="openCareer(\'' + rc.id + '\')">' +
+                '<div class="ce-card-top"><div class="ce-card-icon">' + rcat.icon + '</div><span class="ce-diff-badge">' + rc.diff + '/10</span></div>' +
+                '<div><div class="ce-card-title">' + esc(rc.n) + '</div><div class="ce-card-desc">' + esc(rc.t) + '</div></div>' +
+                '<div class="ce-card-stats">' +
+                  '<div class="ce-card-stat"><span>Starting</span><strong>PKR ' + fmt(rc.s[0]) + '</strong></div>' +
+                  '<div class="ce-card-stat"><span>Demand</span><strong>' + esc(rc.dem) + '</strong></div>' +
+                '</div></article>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+    showHero(false);
+    setActiveNav('');
+    el.main.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderHome() {
+    state.view = 'home'; state.currentCareer = null;
+    el.error.style.display = 'none';
+    showHero(true);
+    setActiveNav('ce-nav-explore');
+    renderCategories();
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ===== LIST VIEW ===== */
+  function openListView() {
+    state.view = 'list';
+    showHero(false);
+    setActiveNav('ce-nav-list');
+    renderListView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderListView() {
+    var list = allCareers();
+    if (state.listSearch && state.listSearch.trim()) {
+      var q = state.listSearch.toLowerCase().trim();
+      list = list.filter(function (c) {
+        return c.n.toLowerCase().indexOf(q) >= 0 || c.t.toLowerCase().indexOf(q) >= 0 ||
+               (CATEGORIES[c.c] && CATEGORIES[c.c].name.toLowerCase().indexOf(q) >= 0);
+      });
+    }
+    var sk = state.listSort, sd = state.listSortDir;
+    list = list.slice().sort(function (a, b) {
+      var va, vb;
+      if (sk === 'name') { va = a.n.toLowerCase(); vb = b.n.toLowerCase(); }
+      else if (sk === 'category') { va = (CATEGORIES[a.c]||{}).name||''; vb = (CATEGORIES[b.c]||{}).name||''; }
+      else if (sk === 'salary') { va = a.s[0]; vb = b.s[0]; }
+      else if (sk === 'salary10') { va = a.s[1]; vb = b.s[1]; }
+      else if (sk === 'diff') { va = a.diff; vb = b.diff; }
+      else if (sk === 'demand') { va = demScore(a.dem); vb = demScore(b.dem); }
+      else if (sk === 'wlb') { va = a.wlb; vb = b.wlb; }
+      if (va < vb) return -1 * sd;
+      if (va > vb) return 1 * sd;
+      return 0;
+    });
+
+    var cols = [
+      { key: 'name', label: 'Career' },
+      { key: 'category', label: 'Category' },
+      { key: 'salary', label: 'Entry (PKR)' },
+      { key: 'salary10', label: '10-Year' },
+      { key: 'diff', label: 'Difficulty' },
+      { key: 'demand', label: 'Demand' },
+      { key: 'wlb', label: 'WLB' }
+    ];
+
+    var html = '<div class="ce-dossier">' +
+      '<button type="button" class="ce-back" onclick="renderHome()">← Back to explore</button>' +
+      '<div class="ce-list-header"><h2>All careers <span class="ce-gradient-text">at a glance</span></h2><p>Click any column header to sort. Click a row to open its full dossier.</p></div>' +
+      '<div class="ce-list-search-wrap"><input class="ce-input" id="ce-list-search" type="text" placeholder="Search careers or categories..." value="' + esc(state.listSearch || '') + '" autocomplete="off"></div>' +
+      '<div class="ce-list-table-wrap"><table class="ce-list-table"><thead><tr>';
+    cols.forEach(function (col) {
+      var arrow = state.listSort === col.key ? (state.listSortDir === 1 ? ' ▲' : ' ▼') : '';
+      html += '<th onclick="sortList(\'' + col.key + '\')">' + col.label + arrow + '</th>';
+    });
+    html += '</tr></thead><tbody>';
+    list.forEach(function (c) {
+      var cat = findModel(c.c), bg = hexA(cat.color, 0.15);
+      var demClass = (c.dem || '').replace(/\s/g, '');
+      html += '<tr onclick="openCareer(\'' + c.id + '\')" style="--cat-color:' + cat.color + ';--cat-bg:' + bg + '">' +
+        '<td class="ce-list-name" data-label="Career"><span class="ce-list-icon">' + cat.icon + '</span>' + esc(c.n) + '</td>' +
+        '<td data-label="Category"><span class="ce-list-cat">' + esc(cat.name) + '</span></td>' +
+        '<td class="ce-list-salary" data-label="Entry"><span>PKR ' + fmt(c.s[0]) + '</span></td>' +
+        '<td class="ce-list-salary" data-label="10-Year"><span>PKR ' + fmt(c.s[1]) + '</span></td>' +
+        '<td data-label="Difficulty"><span class="ce-list-diff">' + c.diff + '/10 <span class="ce-list-diff-bar"><span style="width:' + (c.diff * 10) + '%"></span></span></span></td>' +
+        '<td data-label="Demand"><span class="ce-list-demand ' + demClass + '"><span class="ce-list-demand-dot"></span>' + esc(c.dem) + '</span></td>' +
+        '<td class="ce-list-salary" data-label="WLB"><span>' + c.wlb + '/10</span></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+    el.main.innerHTML = html;
+
+    var si = document.getElementById('ce-list-search');
+    if (si) si.addEventListener('input', function (e) { state.listSearch = e.target.value; renderListView(); });
+  }
+
+  /* ===== GLOBAL VIEW ===== */
+  function openGlobalView() {
+    state.view = 'global';
+    showHero(false);
+    setActiveNav('ce-nav-global');
+    if (!state.globalCareer) state.globalCareer = 'software-engineer';
+    renderGlobalView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderGlobalView() {
+    var c = getCareer(state.globalCareer) || allCareers()[0];
+    var cat = findModel(c.c), bg = hexA(cat.color, 0.15);
+    var data = COUNTRY_DATA[c.c] || COUNTRY_DATA.tech;
+    var factor = payFactor(c);
+    var list = allCareers();
+    var options = list.map(function (x) {
+      return '<option value="' + esc(x.id) + '"' + (x.id === state.globalCareer ? ' selected' : '') + '>' + esc(x.n) + '</option>';
+    }).join('');
+
+    var maxPay = Math.max.apply(null, data.pay.map(function (p) { return p.usd[1] * factor; }));
+
+    var html = '<div class="ce-dossier">' +
+      '<button type="button" class="ce-back" onclick="renderHome()">← Back to explore</button>' +
+      '<div class="ce-global-header"><h2>Global demand & <span class="ce-gradient-text">pay</span></h2><p>Select a career to see which countries need it most and where it pays the best.</p></div>' +
+      '<div class="ce-global-select-wrap"><div class="ce-global-select"><label>Select a career</label><select onchange="setGlobalCareer(this.value)">' + options + '</select></div></div>' +
+      '<div class="ce-hero-card" style="--cat-color:' + cat.color + ';--cat-bg:' + bg + ';margin-bottom:20px;padding:32px;"><div class="ce-hero-content"><div class="ce-hero-icon" style="width:64px;height:64px;font-size:30px;">' + cat.icon + '</div><div><div class="ce-hero-cat">' + esc(cat.name) + '</div><div class="ce-hero-title" style="font-size:clamp(22px,3vw,30px);">' + esc(c.n) + '</div><div class="ce-hero-tag" style="font-size:14px;">' + esc(c.t) + '</div></div></div></div>' +
+      '<div class="ce-global-grid">';
+
+    html += '<div class="ce-global-card" style="--cat-color:' + cat.color + '">' +
+      '<div class="ce-global-card-title">🌍 Highest demand <span class="ce-hint">Ranked by employer need</span></div>';
+    data.demand.forEach(function (d, i) {
+      var pct = Math.max(20, 100 - (i * 9));
+      html += '<div class="ce-country-row">' +
+        '<span class="ce-country-rank ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span>' +
+        '<span class="ce-country-flag">' + d.flag + '</span>' +
+        '<div class="ce-country-info"><div class="ce-country-name">' + esc(d.country) + '</div><div class="ce-country-bar-wrap"><div class="ce-country-bar" style="width:' + pct + '%"></div></div></div>' +
+        '<span class="ce-country-demand-badge ' + d.level.replace(/\s/g, '') + '">' + esc(d.level) + '</span>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    html += '<div class="ce-global-card" style="--cat-color:' + cat.color + '">' +
+      '<div class="ce-global-card-title">💰 Highest pay <span class="ce-hint">Annual USD, adjusted for ' + esc(c.n.split(' ')[0]) + '</span></div>';
+    data.pay.forEach(function (p, i) {
+      var low = Math.round(p.usd[0] * factor / 1000);
+      var high = Math.round(p.usd[1] * factor / 1000);
+      var pct = Math.max(20, ((p.usd[1] * factor) / maxPay) * 100);
+      html += '<div class="ce-country-row">' +
+        '<span class="ce-country-rank ' + (i < 3 ? 'top' : '') + '">' + (i + 1) + '</span>' +
+        '<span class="ce-country-flag">' + p.flag + '</span>' +
+        '<div class="ce-country-info"><div class="ce-country-name">' + esc(p.country) + '</div><div class="ce-country-bar-wrap"><div class="ce-country-bar" style="width:' + pct + '%"></div></div></div>' +
+        '<span class="ce-country-value">$' + low + 'k–$' + high + 'k</span>' +
+      '</div>';
+    });
+    html += '</div>';
+    html += '</div>';
+
+    var topDemand = data.demand[0], topPay = data.pay[0];
+    html += '<div class="ce-bento"><div class="ce-bento-box col-12" style="--cat-color:' + cat.color + '">' +
+      '<div class="ce-bento-title">💡 Key insight</div>' +
+      '<p style="font-size:15px;color:var(--text-2);line-height:1.7;max-width:820px;">' +
+      'For <strong style="color:var(--text);">' + esc(c.n) + '</strong>, the highest demand is in <strong style="color:' + cat.color + ';">' + esc(topDemand.country) + ' ' + topDemand.flag + '</strong> (' + topDemand.level + ' demand), while the best pay is in <strong style="color:' + cat.color + ';">' + esc(topPay.country) + ' ' + topPay.flag + '</strong> at roughly <strong style="color:var(--text);">$' + Math.round(topPay.usd[0] * factor / 1000) + 'k–$' + Math.round(topPay.usd[1] * factor / 1000) + 'k</strong> per year. ' +
+      'Salary ranges are indicative for mid-career professionals and vary by employer, experience and city.' +
+      '</p>' +
+      '<div class="ce-source" style="text-align:left;">Sources: OECD, ILO, Glassdoor, Payscale, national labour statistics (2024–25 estimates)</div>' +
+    '</div></div>';
+    html += '</div>';
+    el.main.innerHTML = html;
+  }
+
+  /* ===== COMPARE ===== */
+  function openCompare() {
+    state.view = 'compare';
+    showHero(false);
+    setActiveNav('ce-nav-compare');
+    var list = allCareers();
+    if (!state.compareA || !getCareer(state.compareA)) state.compareA = list[0].id;
+    if (!state.compareB || !getCareer(state.compareB)) state.compareB = list[1] ? list[1].id : list[0].id;
+    renderCompareView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderCompareView() {
+    var a = getCareer(state.compareA), b = getCareer(state.compareB);
+    var list = allCareers();
+    var catA = a ? findModel(a.c) : null, catB = b ? findModel(b.c) : null;
+    var optA = list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === state.compareA ? ' selected' : '') + '>' + esc(x.n) + '</option>'; }).join('');
+    var optB = list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === state.compareB ? ' selected' : '') + '>' + esc(x.n) + '</option>'; }).join('');
+
+    var html = '<div class="ce-dossier">' +
+      '<button type="button" class="ce-back" onclick="renderHome()">← Back to explore</button>' +
+      '<div class="ce-compare-header"><h2>Compare careers <span class="ce-gradient-text">side by side</span></h2><p>See how two careers stack up on salary, demand, difficulty and lifestyle.</p></div>' +
+      '<div class="ce-compare-picker">' +
+        '<div class="ce-compare-select"><label>Career A</label><select onchange="setCompareA(this.value)">' + optA + '</select></div>' +
+        '<div class="ce-compare-vs">VS</div>' +
+        '<div class="ce-compare-select"><label>Career B</label><select onchange="setCompareB(this.value)">' + optB + '</select></div>' +
+      '</div>';
+    if (a && b) {
+      var radarA = radarScores(a), radarB = radarScores(b);
+      html += '<div class="ce-compare-grid">' +
+        '<div class="ce-compare-col" style="--cat-color:' + catA.color + ';--cat-bg:' + hexA(catA.color, 0.15) + '">' +
+          '<div class="ce-compare-col-head"><div class="ce-compare-col-icon">' + catA.icon + '</div><div><div class="ce-compare-col-title">' + esc(a.n) + '</div><div class="ce-compare-col-cat">' + esc(catA.name) + '</div></div></div>' +
+          '<div class="ce-compare-metric"><span>Starting salary</span><strong>PKR ' + fmt(a.s[0]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>10-year salary</span><strong>PKR ' + fmt(a.s[1]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>Top earner</span><strong>PKR ' + fmt(a.s[2]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>Study duration</span><strong>' + (a.y || 'None') + ' yrs</strong></div>' +
+          '<div class="ce-compare-metric"><span>Difficulty</span><strong>' + a.diff + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>Success rate</span><strong>' + a.sr + '%</strong></div>' +
+          '<div class="ce-compare-metric"><span>Work-life</span><strong>' + a.wlb + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>Stress</span><strong>' + a.str + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>AI risk</span><strong>' + esc(a.ai) + '</strong></div>' +
+        '</div>' +
+        '<div class="ce-compare-col" style="--cat-color:' + catB.color + ';--cat-bg:' + hexA(catB.color, 0.15) + '">' +
+          '<div class="ce-compare-col-head"><div class="ce-compare-col-icon">' + catB.icon + '</div><div><div class="ce-compare-col-title">' + esc(b.n) + '</div><div class="ce-compare-col-cat">' + esc(catB.name) + '</div></div></div>' +
+          '<div class="ce-compare-metric"><span>Starting salary</span><strong>PKR ' + fmt(b.s[0]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>10-year salary</span><strong>PKR ' + fmt(b.s[1]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>Top earner</span><strong>PKR ' + fmt(b.s[2]) + '</strong></div>' +
+          '<div class="ce-compare-metric"><span>Study duration</span><strong>' + (b.y || 'None') + ' yrs</strong></div>' +
+          '<div class="ce-compare-metric"><span>Difficulty</span><strong>' + b.diff + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>Success rate</span><strong>' + b.sr + '%</strong></div>' +
+          '<div class="ce-compare-metric"><span>Work-life</span><strong>' + b.wlb + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>Stress</span><strong>' + b.str + '/10</strong></div>' +
+          '<div class="ce-compare-metric"><span>AI risk</span><strong>' + esc(b.ai) + '</strong></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ce-bento">' +
+        '<div class="ce-bento-box col-6">' +
+          '<div class="ce-bento-title">🎯 Attributes overlay</div>' +
+          '<div class="ce-chart-wrap">' + radarOverlay(radarA, catA.color, radarB, catB.color) + '</div>' +
+          '<div class="ce-chart-legend"><span><i style="background:' + catA.color + '"></i>' + esc(a.n) + '</span><span><i style="background:' + catB.color + '"></i>' + esc(b.n) + '</span></div>' +
+        '</div>' +
+        '<div class="ce-bento-box col-6">' +
+          '<div class="ce-bento-title">⚔️ Head to head</div>' +
+          '<table class="ce-compare-table">' +
+            '<tr><th>Metric</th><th>' + esc(a.n.split(' ')[0]) + '</th><th>' + esc(b.n.split(' ')[0]) + '</th></tr>' +
+            '<tr><td>Starting salary</td><td class="' + (a.s[0] > b.s[0] ? 'win' : a.s[0] < b.s[0] ? 'lose' : '') + '">PKR ' + fmt(a.s[0]) + '</td><td class="' + (b.s[0] > a.s[0] ? 'win' : b.s[0] < a.s[0] ? 'lose' : '') + '">PKR ' + fmt(b.s[0]) + '</td></tr>' +
+            '<tr><td>10-year salary</td><td class="' + (a.s[1] > b.s[1] ? 'win' : a.s[1] < b.s[1] ? 'lose' : '') + '">PKR ' + fmt(a.s[1]) + '</td><td class="' + (b.s[1] > a.s[1] ? 'win' : b.s[1] < a.s[1] ? 'lose' : '') + '">PKR ' + fmt(b.s[1]) + '</td></tr>' +
+            '<tr><td>Easier study</td><td class="' + (a.y < b.y ? 'win' : a.y > b.y ? 'lose' : '') + '">' + (a.y || 'None') + ' yrs</td><td class="' + (b.y < a.y ? 'win' : b.y > a.y ? 'lose' : '') + '">' + (b.y || 'None') + ' yrs</td></tr>' +
+            '<tr><td>Work-life balance</td><td class="' + (a.wlb > b.wlb ? 'win' : a.wlb < b.wlb ? 'lose' : '') + '">' + a.wlb + '/10</td><td class="' + (b.wlb > a.wlb ? 'win' : b.wlb < a.wlb ? 'lose' : '') + '">' + b.wlb + '/10</td></tr>' +
+            '<tr><td>Lower stress</td><td class="' + (a.str < b.str ? 'win' : a.str > b.str ? 'lose' : '') + '">' + a.str + '/10</td><td class="' + (b.str < a.str ? 'win' : b.str > a.str ? 'lose' : '') + '">' + b.str + '/10</td></tr>' +
+            '<tr><td>Success rate</td><td class="' + (a.sr > b.sr ? 'win' : a.sr < b.sr ? 'lose' : '') + '">' + a.sr + '%</td><td class="' + (b.sr > a.sr ? 'win' : b.sr < a.sr ? 'lose' : '') + '">' + b.sr + '%</td></tr>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+    }
+    html += '</div>';
+    el.main.innerHTML = html;
+  }
+
+  /* ===== WINDOW EXPORTS ===== */
+  window.setCat = function (cat) { state.category = cat; renderCategories(); if (state.view !== 'home') renderHome(); else renderGrid(); };
+  window.setSort = function (s) { state.sort = s; renderGrid(); };
+  window.renderHome = renderHome;
+  window.openCareer = openCareer;
+  window.openListView = openListView;
+  window.openGlobalView = openGlobalView;
+  window.openCompare = openCompare;
+  window.setCompareA = function (id) { state.compareA = id; renderCompareView(); };
+  window.setCompareB = function (id) { state.compareB = id; renderCompareView(); };
+  window.setGlobalCareer = function (id) { state.globalCareer = id; renderGlobalView(); };
+  window.sortList = function (key) {
+    if (state.listSort === key) state.listSortDir = -state.listSortDir;
+    else { state.listSort = key; state.listSortDir = 1; }
+    renderListView();
+  };
+
+  el.search.addEventListener('input', function (e) {
+    state.search = e.target.value;
+    if (el.error.style.display === 'block') el.error.style.display = 'none';
+    if (state.view !== 'home') { renderHome(); el.search.value = state.search; }
+    else renderGrid();
+  });
+
+  window.promptAI = function () {
+    var q = state.search.trim() || window.prompt('What career would you like the AI to research? (e.g. Actuary, Game Designer, Ethical Hacker)');
+    if (q && q.trim()) {
+      state.search = q.trim();
+      el.search.value = q.trim();
+      if (state.view !== 'home') renderHome();
+      else renderGrid();
+      setTimeout(function () { var a = document.getElementById('ce-setup-anchor'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+  };
+
+  function buildFallbackCareer(query) {
+    var q = query.toLowerCase(), category = 'science';
+    if (/doctor|nurse|pharm|dent|medic|surgeon|physio|health/.test(q)) category = 'medicine';
+    else if (/software|developer|data|ai|machine|cyber|ux|ui|tech|programmer|devops|cloud|game/.test(q)) category = 'tech';
+    else if (/account|finance|bank|market|business|hr|manager|entrepreneur|founder|sales|product/.test(q)) category = 'business';
+    else if (/artist|design|creative|animat|fashion|photo|architect|writer|musician|film|content/.test(q)) category = 'creative';
+    else if (/civil|mechanical|electrical|chemical|aerospace|engineer/.test(q)) category = 'engineering';
+    else if (/law|legal|lawyer|judge|prosecutor|advocate/.test(q)) category = 'law';
+    else if (/chef|hotel|hospitality|travel|pilot|tourism|event|flight/.test(q)) category = 'hospitality';
+    var bands = {
+      medicine: [480000, 1100000, 2600000], tech: [600000, 1400000, 3500000], business: [540000, 1200000, 2800000],
+      creative: [420000, 900000, 2000000], engineering: [480000, 1000000, 2400000], law: [600000, 1300000, 3200000],
+      science: [480000, 1000000, 2200000], hospitality: [480000, 900000, 1800000]
+    };
+    var band = bands[category] || bands.science, catInfo = CATEGORIES[category];
+    var title = query.charAt(0).toUpperCase() + query.slice(1);
+    return {
+      id: 'fallback-' + Date.now(), n: title, c: category,
+      t: 'A specialised role in the ' + catInfo.name.toLowerCase() + ' field.',
+      d: 'A career focused on ' + q + '. The exact scope varies by employer, but typically involves specialised knowledge, problem-solving, and collaboration.',
+      s: band, y: 4, diff: 6, sr: 55, dem: 'Medium', wlb: 6, str: 6, ai: 'Medium',
+      out: 'The role is expected to evolve alongside broader changes in the ' + catInfo.name.toLowerCase() + ' sector over the next decade.',
+      pros: ['Specialised expertise creates a competitive edge','Opportunities exist across multiple industries','Room for continuous learning and growth','Can lead to leadership or consulting paths'],
+      cons: ['Entry-level competition is typically high','Requires ongoing upskilling to stay current','Compensation can vary widely by employer','Career progression may not be linear'],
+      sk: ['Domain expertise','Communication','Problem-solving','Adaptability'],
+      emp: ['Established firms','Startups','Government organisations','Multinationals'],
+      src: ['AI-estimated offline fallback — verify with local job postings (Indeed PK, Rozee.pk)']
+    };
+  }
+
+  window.generateAICareer = async function () {
+    var apiInput = document.getElementById('ce-api-input');
+    var apiKey = (apiInput ? apiInput.value.trim() : '') || state.apiKey;
+    var query = state.search.trim();
+    if (!query) return;
+    state.isGenerating = true;
+    renderGrid();
+    if (apiKey) {
+      try {
+        var schema = { type: 'OBJECT', properties: { id:{type:'STRING'},n:{type:'STRING'},c:{type:'STRING'},t:{type:'STRING'},d:{type:'STRING'},s:{type:'ARRAY',items:{type:'NUMBER'}},y:{type:'NUMBER'},diff:{type:'NUMBER'},sr:{type:'NUMBER'},dem:{type:'STRING'},wlb:{type:'NUMBER'},str:{type:'NUMBER'},ai:{type:'STRING'},out:{type:'STRING'},pros:{type:'ARRAY',items:{type:'STRING'}},cons:{type:'ARRAY',items:{type:'STRING'}},sk:{type:'ARRAY',items:{type:'STRING'}},emp:{type:'ARRAY',items:{type:'STRING'}},src:{type:'ARRAY',items:{type:'STRING'}} }, propertyOrdering: ['id','n','c','t','d','s','y','diff','sr','dem','wlb','str','ai','out','pros','cons','sk','emp','src'] };
+        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'You are a career researcher for Pakistan (2024–25). For the career "' + query + '", return ONLY a valid JSON object matching the schema. Use realistic ENTRY-LEVEL annual PKR salary as the first value in "s". Base it strictly on Indeed PK, Rozee.pk and LinkedIn job postings — NOT SalaryExpert or ERIERI blended averages. The average monthly wage in Pakistan is around Rs 39,000, and fresh graduates often earn between Rs 25,000 and Rs 80,000 per month. The second value is 10-year salary; the third is top 10% earner. Category must be one of: medicine, tech, business, creative, engineering, law, science, hospitality. Cite two credible sources in "src". No markdown, no prose.' }] }],
+            generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+          })
+        });
+        if (!res.ok) throw new Error('API ' + res.status);
+        var data = await res.json();
+        var text = data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+        if (!text) throw new Error('Empty response');
+        var career = JSON.parse(text);
+        if (!career.n || !Array.isArray(career.s) || career.s.length < 3) throw new Error('Incomplete');
+        if (!CATEGORIES[career.c]) career.c = 'science';
+        career.id = 'ai-' + Date.now();
+        state.customCareers.push(career);
+        state.isGenerating = false; state.search = ''; el.search.value = '';
+        renderCategories();
+        openCareer(career.id);
+        return;
+      } catch (error) { console.warn('Gemini failed, using offline fallback:', error.message); }
+    }
+    var fallback = buildFallbackCareer(query);
+    state.customCareers.push(fallback);
+    state.isGenerating = false; state.search = ''; el.search.value = '';
+    renderCategories();
+    openCareer(fallback.id);
+  };
+
+  renderSuggestions();
+  renderCategories();
+  renderGrid();
+  setActiveNav('ce-nav-explore');
+  console.log('%c🎯 Career Explorer ready — list + global tabs added', 'color:#A78BFA;font-size:16px;font-weight:bold;');
+})();
+</script>
+</div>
